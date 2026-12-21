@@ -1,0 +1,45 @@
+# Đề BK01 và lịch 14 ngày
+
+> Cập nhật: 21-12-2026 · Nguồn: file Excel *Đăng ký dự án cuối khoá…* (chuẩn) + Word *Dự Án Cuối Khóa AI* — nằm **ngoài repo** ở `D:\AI_Testing_Automation_Course\`. Lệch nhau → tin Excel.
+
+## Đề
+
+Gói **BK01**: module chính **AUTH** (API + Web), module phụ **BOOK** (Android/Appium). TC đầu vào: API AUTH 50 · Web AUTH 85 · Android BOOK 55. Chỉ tiêu: API ≥ 25 · Web ≥ 15 · Android ≥ 8 · ≥ 1 E2E · xử lý đúng ≥ 2 `@KnownBug`. Đạt chứng chỉ ≥ 70/100, xuất sắc ≥ 90; vi phạm 1 điều kiện bắt buộc = chưa đạt dù đủ điểm.
+
+Bắt đầu **21-12-2026** (Ngày 1) → nộp cuối **Ngày 14 (03-01-2027)**. Link GitHub dán vào sheet *Thông tin học viên đăng ký*.
+
+## Thang điểm (100)
+
+| Chặng | Điểm | Ngày |
+|---|---|---|
+| 0 Kit · 1 Memories | 5 + 5 | 1 |
+| 2 Chọn case | 5 | 2 |
+| 3 Framework | 20 | 2 |
+| 4 Script (API ≥25, Web ≥15, Android ≥8, E2E) | 20 | 3–7 |
+| 5 Review code | 5 | 8 |
+| 6 Chạy & xử lý đỏ | 10 | 9 |
+| 8 Report + CI | 15 | 10–11 |
+| 7 Bảo trì | 5 | 12 |
+| 9 Truy vết RTM | 5 | 13 |
+| 10 README & nộp | 5 | 14 |
+| Điểm cộng (tối đa +10) | Android trên CI +4 · Slack/Telegram +3 · Xray/Jira +2 · đa trình duyệt +1 | |
+
+## Mốc kiểm tra
+
+Hết N2: framework chạy 1 lệnh · hết N7: đủ API 25 + Web 15 + Android 8 + 1 E2E · hết N11: CI xanh · hết N14: nộp. **Trễ thì giảm TC dư ở API/Web, đừng bỏ CI/report** (chiếm nhiều điểm).
+
+## Tiến độ
+
+| Ngày | Trạng thái |
+|---|---|
+| 0 | ✅ Repo + `.env` (2 tài khoản A/B, đã đăng nhập thử trên app) + app Android cài trên emulator `Pixel_9` |
+| 1 | 🔄 Dọn CRM, custom `CLAUDE.md`/`.claude`, dựng `memories/` — chờ người dùng duyệt `CLAUDE.md` rồi mới commit |
+| 2–14 | ⏳ Chưa làm |
+
+## Việc phải tự người dùng làm (agent không làm thay)
+
+Nhập GitHub Secrets (tài khoản A/B) · đẩy lên `main` và kiểm CI xanh · bật emulator/thiết bị khi chạy Appium · kiểm cuối repo public, không có `.env`/token · dán link vào sheet.
+
+## Commit theo chặng
+
+Mỗi chặng 1 commit có tên rõ (`chặng 0: kit`, `chặng 1: memories`, …). Chỉ commit khi người dùng yêu cầu; **không** `git pull/checkout/merge/rebase/reset` (xem [user/uu-tien-lam-viec.md](../user/uu-tien-lam-viec.md)).

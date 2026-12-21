@@ -1,0 +1,22 @@
+# Lỗi đã gặp và cách sửa
+
+> Cập nhật: 21-12-2026 · **File sống — ghi thêm mỗi khi gặp lỗi mới** (bắt buộc theo đề, chặng 1 & 6). Mỗi mục: triệu chứng → nguyên nhân → cách sửa. Không ghi mật khẩu/token.
+
+## Môi trường (Ngày 0)
+
+| Triệu chứng | Nguyên nhân | Cách sửa |
+|---|---|---|
+| Emulator treo ở "Starting up" rất lâu, máy đơ | RAM 92% / CPU 89%: Chrome ~4,8 GB + Android Studio ~2,3 GB; AVD `Pixel_10_Pro_XL` màn lớn, nặng | Đóng Chrome/VS Code, dùng AVD **`Pixel_9`**, chờ **cold boot** lần đầu (3–10 phút). Cảnh báo "khuyến nghị 16384 MiB RAM" chỉ là gợi ý — bấm OK |
+| Kéo APK vào emulator: `INSTALL_FAILED_UPDATE_INCOMPATIBLE … signatures do not match` | Emulator đã có sẵn bản `com.anhtester.book` 1.0 ký khác chữ ký | `adb uninstall com.anhtester.book` rồi `adb install book-anhtester-1.0.0.apk` (chỉ gỡ app trên máy ảo) |
+| `adb devices` trống dù đã mở Android Studio | Emulator chưa boot xong / daemon adb chưa chạy | Chờ boot; `adb devices` tự khởi động daemon; đợi tới khi thấy `emulator-5554 device` |
+| Lệnh `python` báo "Python was not found" | Máy chưa cài Python (alias Microsoft Store) | Không phụ thuộc Python; dùng Node/PowerShell. Script kit cần Python (`scripts/…`) cũng chưa có trong repo — xem [toolkit](../toolkit/hien-trang-repo-va-cong-cu.md) |
+| PowerShell: hàm tên `rd` chạy ra `Remove-Item` | `rd` là alias dựng sẵn, chạy trước hàm tự đặt | Đặt tên hàm dạng Verb-Noun (VD `Read-Entry`) |
+| Google Doc/Sheet đề yêu cầu đăng nhập, agent không đọc được | Tài liệu riêng tư | Người dùng tải file về (`.xlsx`/`.docx`) — đọc bằng PowerShell `System.IO.Compression` |
+
+## Rủi ro đã biết, chưa xảy ra
+
+- AVD là **API 37.2 (Android 17 preview)** → Appium UiAutomator2 có thể không tương thích. Nếu khảo sát app lỗi lạ: tạo AVD API 34/35.
+
+## Script / ứng dụng / flaky
+
+_(chưa có — ghi từ Ngày 3 trở đi: phân loại **script** vs **ứng dụng** vs **môi trường**; lỗi ứng dụng → `/create-bug-report`, đối chiếu `docs/bugs/_book-api/`, **không** sửa test cho xanh.)_
