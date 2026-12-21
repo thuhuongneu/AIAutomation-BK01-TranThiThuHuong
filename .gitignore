@@ -1,0 +1,30 @@
+# Bí mật — KHÔNG BAO GIỜ commit
+.env
+.env.*
+!.env.example
+
+# Output chạy test (gom hết vào reports/)
+reports/
+.allure/
+allure-results/
+allure-report/
+test-results/
+playwright-report/
+
+# Phụ thuộc & build
+node_modules/
+dist/
+*.log
+
+# File cài đặt app (tải về máy, không commit)
+*.apk
+
+# Công cụ cục bộ
+.playwright-mcp/
+.claude/settings.local.json
+
+# Hệ điều hành / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
