@@ -700,6 +700,17 @@ Cột Mobile của 29 REQ này nằm ở bảng *REQ chỉ Android* bên dưới
 | API | 50 | 0 | 0 | 20 (18 `@NeedsVerify` · 2 ⚪ chờ `AMB-BK-AUTH-03`) — nằm trong Yes · ⚠️ 25-09-2026 `AMB-BK-AUTH-03` đã chốt là lỗi → TC_062 · 075 chuyển `@KnownBug`, xử lý ở `/update-testcases-from-impact` |
 | Web | 83 | 2 | 0 | 25 (`@NeedsVerify` — nằm trong Yes / Partial) |
 
+### Đợt automation BK01 — chọn / loại (chặng 2, 21-12-2026)
+
+Lý do chọn / loại từng nhóm: [báo cáo API](review/automation_review_api_20261221.md) · [báo cáo Web](review/automation_review_web_20261221.md). TC bị loại là **chưa chọn đợt này**, cột `Automation` giữ nguyên.
+
+| Nền tảng | Tổng | Chọn | Loại | TC được chọn (`BK_AUTH_TC_`) | Lý do loại chính |
+|---|---|---|---|---|---|
+| API | 50 | 43 | 7 | 059 → 108 trừ 060 · 070 · 072 · 079 · 087 · 101 · 105 | 7 TC Medium — trùng ý TC đã chọn hoặc ROI thấp |
+| Web | 85 | 30 | 55 | 112 · 113 · 115 · 116 · 117 · 122 · 123 · 130 · 131 · 134 · 137 · 144 · 146 · 149 · 150 · 153 · 154 · 157 · 158 · 171 · 172 · 174 · 175 · 176 · 180 · 182 · 184 · 185 · 186 · 188 | Chỉ tiêu 15, ưu tiên Critical / High luồng cốt lõi; validation phụ, Low, theme để đợt sau |
+
+`@KnownBug` trong phạm vi chọn: API 062 · 075 · 080 · 090 · 098 · 099 · 102 · 103 · 104 · Web 131 · 154 · 176. Android AUTH không thuộc gói BK01.
+
 ### Điều kiện cần chuẩn bị
 
 | # | Điều kiện | Ai cấp | Trạng thái | TC phụ thuộc |
@@ -756,6 +767,7 @@ Cột Mobile của 29 REQ này nằm ở bảng *REQ chỉ Android* bên dưới
 
 | Ngày | Thay đổi | Mốc git |
 |---|---|---|
+| 21-12-2026 | `/review-testcases` mode AUTOMATION: thêm mục chọn / loại cho đợt BK01 (API 43 · Web 30), không đổi ô `Automation` nào | `55c202b` |
 | 20-10-2026 | Bổ sung **Part 03 Mobile (Android) — My Profile · Setting account · Exit app** bằng `/generate-testcases-from-requirements` Mode QUICK chế độ **BỔ SUNG**, độ hạt GỘP, rủi ro Cao → Đầy đủ. **17 TC · 23 biến thể · 13 mục Bảng kiểm** ở `mobile/parts/part_03_mobile_ho_so.md`, nối dải `BK_AUTH_TC_194` → `210` (sau Web `193` — không đánh lại). Phủ 5 REQ chỉ Android `122 → 126` **và** vế Android của 11 REQ `Android · Web` ở index mục 3.3 (`101` · `102` · `105 → 108` · `113` · `116 → 119` — chuyển lên index 26-09-2026 nhưng chưa có TC Android) → Mobile **62/62**, module **126/126**. Đã mở 14/14 ảnh lượt 2, không xung đột. 2 TC `@KnownBug`: `TC_196` (REQ-122 ↔ [BUG_auth_1792454704_REQ122](../../../bugs/_book-api/auth/mobile/BUG_auth_1792454704_REQ122.md)) · `TC_205` (REQ-118, `AMB-BK-AUTH-35`). 10 `@NeedsVerify` · 7 `@TechCheck` · 3 Partial (chấm màu không có node). Tài khoản mới `TK-M` (độ lệch `19`), trạng thái `S2`. **Không** chạm dòng TC cũ — chỉ thêm link part kế tiếp ở Part 02 | `13bdfb6` (trước khi sửa) |
 | 25-09-2026 | **Chỉnh biên `Name`** theo `REQ-BK-AUTH-73` 🟡 (250 → **191**, `AMB-BK-AUTH-33` ✅ · `DEMO-AMB-2509B`; phát hiện khi kiểm `USER` API): `TC_037` · `038` (Mobile) · `TC_153` · `154` (Web) đổi biến thể `1 · 249 · 250 · 251 · 300` → `1 · 190 · 191` (hợp lệ) và `192 · 250 · 251 · 300` (bị chặn). `TC_038` · `154` thêm `@KnownBug`: biến thể `192` · `250` **dự kiến FAIL** — app / web chỉ chặn từ 251 ký tự, server từ chối từ 192 (`POST /api/register` → 422 `fields.fields`). Số TC **không** đổi (Mobile 58 · Web 85) | `b30eb57` (trước khi sửa) |
 | 25-09-2026 | Sinh bộ TC **Web** bằng `/generate-testcases-from-requirements` Mode QUICK chế độ **BỔ SUNG** (module đã có TC Mobile + API), độ hạt GỘP giữ theo bộ đang có, rủi ro Cao → Đầy đủ. **85 TC · 119 biến thể · 27 mục Bảng kiểm**, 3 part ở `web/parts/`, nối dải `BK_AUTH_TC_109` → `193`. Phủ **72/72** REQ khai `Web` (gồm `97` 🟡 · `120` · `121` mới của `DEMO-AMB-2509`). Đã mở 29/29 ảnh evidence web, không xung đột. 4 TC `@KnownBug` · 25 `@NeedsVerify` · 8 `@TechCheck` · 3 Assumption mới (`ASM-BK-AUTH-06` → `08`). **Không** chạm dòng TC Mobile / API — ảnh hưởng của `DEMO-AMB-2509` lên TC API (TC_062 · 075 · TC treo) chờ `/update-testcases-from-impact` | `b30eb57` |

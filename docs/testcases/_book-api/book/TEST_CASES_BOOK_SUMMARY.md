@@ -626,7 +626,15 @@ Phủ một phần: **AVAILABLE → (đã xoá)** TC_188 (trên sách mồ côi 
 |---|---|---|---|---|
 | Web | 57 | 2 | 0 | 17 (`@NeedsVerify` — nằm trong Yes / Partial) |
 | API | 75 | 1 | 0 | 1 (`TC_120` `@NeedsVerify`) — 20 TC `@KnownBug` chạy được, **dự kiến FAIL** |
-| Mobile (Android) | 55 | 1 | 0 | 7 (`@NeedsVerify` — nằm trong Yes) · 7 TC `@KnownBug` vẫn automate |
+| Mobile (Android) | 51 | 5 | 0 | 7 (`@NeedsVerify` — nằm trong Yes) · 7 TC `@KnownBug` vẫn automate |
+
+### Đợt automation BK01 — chọn / loại Android (chặng 2, 21-12-2026)
+
+Lý do chọn / loại: [báo cáo Android](review/automation_review_mobile_20261221.md). Web và API của BOOK không thuộc gói BK01.
+
+| Nền tảng | Tổng | Chọn | Loại | TC được chọn (`BK_BOOK_TC_`) | Lý do loại chính |
+|---|---|---|---|---|---|
+| Android | 56 | 15 | 41 | 136 · 137 · 138 · 144 · 146 · 161 · 162 · 167 · 170 · 173 · 179 · 181 · 182 · 188 · 189 | Form tạo / sửa sách đang lỗi trên app (`REQ-BK-BOOK-147` · `155`); `Partial`; TC phụ trợ để đợt sau |
 
 ### Điều kiện cần chuẩn bị
 
@@ -643,6 +651,10 @@ Phủ một phần: **AVAILABLE → (đã xoá)** TC_188 (trên sách mồ côi 
 
 | TC ID | Automation | Trục chặn | Điều kiện · phần kiểm tay · lý do |
 |---|---|---|---|
+| BK_BOOK_TC_142 | Partial | 1 · Hộp thoại hệ thống | Trình chọn ảnh khác theo phiên bản Android (AVD API 37 preview) — xác minh lại khi có AVD API 34/35 |
+| BK_BOOK_TC_184 | Partial | 2 · Dữ liệu người khác | Biến thể sách cũ hơn 7 ngày dựa vào sách có sẵn trên production, không dựng được |
+| BK_BOOK_TC_185 | Partial | 2 · Chạy lại có cùng kết quả | Số khuyến mãi phụ thuộc dữ liệu hệ thống — assert cấu trúc, không assert số |
+| BK_BOOK_TC_191 | Partial | 2 · Phụ thuộc thiết bị | Bàn phím ảo che / không che ô nhập tuỳ kích thước AVD — phần loại bàn phím kiểm tay |
 | BK_BOOK_TC_049 | Partial | 1 · Expected cốt lõi nằm ở request | Automation đọc tham số request (bắt `page.on('request')`); nội dung bảng khuyến mãi kiểm tay · ⏸️ Hoãn — `@NeedsVerify` |
 | BK_BOOK_TC_057 | Partial | 2 · Chạy lại có cùng kết quả | Hai lần bấm dưới 1 giây phụ thuộc tốc độ công cụ — assert số thẻ sau cùng · ⏸️ Hoãn — `@NeedsVerify` |
 | BK_BOOK_TC_010 · 012 · 016 · 018 · 019 · 023 · 033 · 036 · 039 · 041 · 045 · 046 · 047 · 050 · 058 | Yes · ⏸️ Hoãn | — | `@NeedsVerify` — biến thể đã có evidence automate ngay |
@@ -677,6 +689,7 @@ Phủ một phần: **AVAILABLE → (đã xoá)** TC_188 (trên sách mồ côi 
 
 | Ngày | Thay đổi | Mốc git |
 |---|---|---|
+| 21-12-2026 | `/review-testcases` mode AUTOMATION: `Automation` của `TC_142` · `184` · `185` · `191` đổi `Yes` → `Partial`; thêm mục chọn / loại Android cho đợt BK01. Mốc trước khi sửa part: `55c202b` | `55c202b` |
 | 20-10-2026 | Bổ sung theo REQ-BK-BOOK-158 (đo bàn phím sau khi khởi động lại emulator): **+1 TC** `BK_BOOK_TC_191` (part_02) · phủ Mobile **54/54**. Đóng gap #1 của báo cáo review | `79ed070` |
 | 20-10-2026 | `/review-testcases` (REVIEW + sửa lỗi nhỏ user cho phép) — [review/testcase_review_report_mobile_20261020.md](review/testcase_review_report_mobile_20261020.md): viết lại bước 1 của `BK_BOOK_TC_184` cho từng biến thể (biến thể `b` không gõ tìm kiếm). Không đổi số TC | `10d27c5` (trước khi sửa) |
 | 20-10-2026 | `/generate-testcases-from-requirements` Mode QUICK chế độ **BỔ SUNG** (Mobile lượt 2) — theo REQ Android 20-10-2026: **+10 TC · +11 biến thể** (`BK_BOOK_TC_181` → `190`): khách (`01` · `20`) · High to Low (`07`) · nhãn New (`03`, 2 biến thể) · Promotion (`37`) · lượt xem (`42`) · lưu thay đổi lỗi (`155` — `@KnownBug`) · xoá thành công (`50`) · xuống nền (`156`) · Back (`157`). **Sửa Expected** `TC_142` (không chấm biểu tượng / ảnh thu nhỏ — REQ-150) · `TC_143` (thông báo đang tải có thể là `Uploading book...` — REQ-147). Phủ Mobile **53/53** REQ. Thêm trạng thái `N0` · tài khoản `TK-MC` · sách mồ côi `SM-C`. Mở 7/7 ảnh mới, không xung đột. File Mobile 55 TC vượt ngưỡng 50 (GỘP) → **tách** `mobile/test_cases_book_mobile.md` thành `mobile/parts/part_01_mobile_danh_sach.md` (27 TC) · `part_02_mobile_tao_sua_xoa.md` (28 TC), TC ID giữ nguyên, nội dung TC cũ không đổi | `13bdfb6` (trước khi sửa) |

@@ -25,6 +25,17 @@ Kèm `TEST_CASES_AUTH_SUMMARY.md`, `TEST_CASES_BOOK_SUMMARY.md` và requirements
 
 API ≥ 25 (ưu tiên High; nhóm đăng ký, đăng nhập, refresh, hồ sơ, đổi mật khẩu, đăng xuất, + quyền sở hữu A↔B) · Web ≥ 15 (đăng ký, đăng nhập đúng/sai, hồ sơ, đổi mật khẩu, đăng xuất) · Android ≥ 8 (danh sách, lọc danh mục, sắp xếp giá, chi tiết — **không** tạo/lưu sách vì app lỗi).
 
-## Chưa làm
+## Kết quả chọn / loại (Ngày 2 — 21-12-2026, đã ghi vào index)
 
-Danh sách TC chọn/loại cụ thể — làm ở **Ngày 2**; ghi kết quả vào đây khi có.
+Báo cáo: `docs/testcases/_book-api/auth/review/automation_review_{api,web}_20261221.md` · `docs/testcases/_book-api/book/review/automation_review_mobile_20261221.md`.
+
+| Nền tảng | Tổng TC | Chấm Yes / Partial / No | Chọn đợt này | Chỉ tiêu |
+|---|---|---|---|---|
+| API (AUTH) | 50 | 50 / 0 / 0 | **43** (toàn bộ Critical + High); loại 7 Medium | ≥ 25 |
+| Web (AUTH) | 85 | 83 / 2 / 0 (Partial: 136, 168) | **30** (gồm E2E web `TC_171`); loại 55 | ≥ 15 |
+| Android (BOOK) | **56 dòng** (đề ghi 55) | 51 / 5 / 0 (Partial: 141, 142, 184, 185, 191) | **15**; loại 41 | ≥ 8 |
+
+- `@KnownBug` được chọn: API `062 075 080 090 098 099 102 103 104` · Web `131 154 176` · Android `162 173`.
+- Lệch với cột có sẵn: chỉ Android — 4 TC (`142 184 185 191`) Yes → Partial. **Đã ghi ngược 22-12-2026** cùng mục chọn / loại trong 2 index TC (mốc git trước khi sửa: `b22c0ab`).
+- `@NeedsVerify` không hoãn — chạy thử trước theo quy tắc cứng của đề.
+- E2E liên nền tảng (chưa là TC, sẽ dựng ở Ngày 7): đăng ký API (`106`) → đăng nhập Web (`112`) → tạo sách qua API → hiện trên Android (`BK_BOOK_TC_137`).
