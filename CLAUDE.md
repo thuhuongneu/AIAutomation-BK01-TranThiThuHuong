@@ -55,7 +55,7 @@ Bộ nhớ dự án nằm **trong repo** tại [`memories/`](memories/MEMORY.md)
 | `docs/` | Giữ nguyên bộ TC Book được cấp (chỉ thêm cột Automation ở Ngày 13). Namespace `_book-api/` giữ nguyên tên để không vỡ mã REQ/TC/DIFF |
 | `memories/` | Dựng lại theo cấu trúc đề: `framework/` · `systems/` · `testcases/` · `toolkit/` · `user/` · `workflow/` · `mobile/` |
 | Bổ sung file gốc | `.gitignore` (chặn `.env`, `reports/`, `.allure/`, `*.apk`…) · `.env.example` · `.env` (cục bộ, đã ignore) |
-| Skills | Giữ nguyên bộ skills của kit (bản mới nhất theo xác nhận); chỉ gọi nhánh Playwright TS / Appium khi sinh code |
+| Skills | Giữ nguyên bộ skills của kit (bản mới nhất theo xác nhận); riêng 5 skill sinh code (`generate-automation-api` · `-web` · `-mobile` · `-framework` · `skills-framework-architect`) thêm 1 khối "Áp dụng cho BK01" đầu file — chỉ TypeScript, không Java/Selenium (21-12-2026, Ngày 2) |
 
 ---
 

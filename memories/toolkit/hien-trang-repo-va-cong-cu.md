@@ -14,7 +14,7 @@ Bài cuối khoá **AI Testing Automation** — đề **BK01** (hệ thống Boo
 
 | Thiếu | Hệ quả / việc |
 |---|---|
-| `package.json`, `playwright.config.ts`, `src/`, `test-data/`, `.github/` | Dựng ở **Ngày 2** (`/generate-automation-framework`) |
+| `package.json`, `playwright.config.ts`, `src/`, `test-data/`, `capabilities.json` | ✅ Dựng ở Ngày 2 (21-12-2026). `.github/` còn thiếu — Ngày 10–11 |
 | `scripts/` (`qi.py`, `design-compare/dc.py`, viewer `bundle.html`, `user-guide/md2html.py`…) | Workflow cần công cụ này **không chạy được**: `/analyze-defect-trends`, `/assess-release-risk`, `/select-regression-tests`, `/compare-ui-from-figma-design`, xuất HTML của `/generate-user-guide`. Gặp thì **báo người dùng, không tự bịa script**. Các chặng chấm điểm của BK01 **không cần** chúng |
 | `.mcp.json` ở gốc | `CLAUDE.md` nhắc server `playwright`/`playwright-mobile` khai ở đây nhưng file chưa có. Kiểm cấu hình MCP thật trước khi giả định viewport `1600×750` |
 | Python trên máy | `python` trỏ vào Microsoft Store (chưa cài). Có sẵn: Node 24, npm 11, `gh`, `adb` |

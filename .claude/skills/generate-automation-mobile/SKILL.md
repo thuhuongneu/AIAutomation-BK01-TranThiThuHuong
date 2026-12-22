@@ -2,6 +2,8 @@
 name: generate-automation-mobile
 description: Sinh automation Appium cho app mobile — Native Android/iOS, Flutter, Hybrid — 2 mode TC (từ file test case mobile, mặc định) và FLOW (chưa có TC, chạy thật flow trên device). Thu locator từ UI hierarchy thật, Screen Object tách Android/iOS, chạy và tự sửa đến khi PASS 2 lần liên tiếp.
 ---
+> ⭐ **Áp dụng cho dự án BK01 (tuỳ biến 21-12-2026) — ưu tiên hơn phần còn lại của file này khi mâu thuẫn:** chỉ dùng **TypeScript** — Web + API = **Playwright Test** (`request` fixture cho API), Android = **Appium + UiAutomator2** với client **WebdriverIO** chạy trong fixture Playwright Test, Allure cục bộ (`npm run report`), npm. **Không** sinh Java / Selenium / TestNG / REST Assured / Maven / Pytest. Các ví dụ Java trong file chỉ minh hoạ khái niệm — viết bản TypeScript tương đương (xem `CLAUDE.md` mục "Nhật Ký Tuỳ Biến" và `.claude/rules/appium_rules.md`).
+
 
 > **Skill nền tảng cần nạp trước:** `skills-mobile-debug-agent` · `skills-smart-locator-agent` · `skills-qa-automation-engineer` · `skills-test-data-generator` — đọc `.claude/skills/<tên-skill>/SKILL.md` của từng skill trước khi bắt đầu.
 

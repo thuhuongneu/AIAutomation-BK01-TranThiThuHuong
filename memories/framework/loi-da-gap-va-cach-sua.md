@@ -12,6 +12,11 @@
 | Lệnh `python` báo "Python was not found" | Máy chưa cài Python (alias Microsoft Store) | Không phụ thuộc Python; dùng Node/PowerShell. Script kit cần Python (`scripts/…`) cũng chưa có trong repo — xem [toolkit](../toolkit/hien-trang-repo-va-cong-cu.md) |
 | PowerShell: hàm tên `rd` chạy ra `Remove-Item` | `rd` là alias dựng sẵn, chạy trước hàm tự đặt | Đặt tên hàm dạng Verb-Noun (VD `Read-Entry`) |
 | Google Doc/Sheet đề yêu cầu đăng nhập, agent không đọc được | Tài liệu riêng tư | Người dùng tải file về (`.xlsx`/`.docx`) — đọc bằng PowerShell `System.IO.Compression` |
+| `tsc`: `Option baseUrl has been removed` / `Non-relative paths are not allowed` | TypeScript 7 bỏ `baseUrl` | Bỏ `baseUrl` + `paths` khỏi tsconfig; dùng import tương đối |
+| `tsc`: `Cannot find name ChainablePromiseElement` | Kiểu global của WebdriverIO không nạp theo `types` | Tự định nghĩa `type MobileElement = ReturnType<MobileDriver["$"]>` trong `BaseScreen.ts` |
+| `npm run smoke`: `No tests found` | `--grep @Smoke` khớp **tag Playwright**, không khớp `allure.tags` | Khai `{ tag: ["@API","@Smoke"] }` ở `test(...)` song song với `describeTest` (Allure) |
+| Giới hạn API ≤ 3 luồng | `workers` của Playwright là cấu hình **toàn cục**, không đặt riêng từng project | `resolveWorkers()` trong config đọc `--project=` từ `process.argv`; `npm test` chạy tuần tự `api` rồi `web` qua `scripts/run-suites.mjs` |
+| `sed`: `\n` thành chữ `n` khi chèn nhiều dòng | `sed a` trong Git Bash không diễn giải `\n` đầu chuỗi | Kiểm lại file sau khi sửa hàng loạt; sửa bằng `sed s///` |
 
 ## Rủi ro đã biết, chưa xảy ra
 

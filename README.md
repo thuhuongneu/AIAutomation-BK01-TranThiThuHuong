@@ -1,1 +1,84 @@
-# AIAutomation-BK01-TranThiThuHuong
+# AIAutomation-BK01 — Automation hệ thống Book
+
+Đề tài cuối khoá **BK01** (AI Test Automation – Anh Tester) · học viên **Trần Thị Thu Hương**.
+
+| | |
+|---|---|
+| Hệ thống | Web `https://book.anhtester.com` · API `https://book.anhtester.com/swagger` · Android `com.anhtester.book` |
+| Phạm vi | Module **AUTH** (API + Web) · module phụ **BOOK** (Android) |
+| Stack | TypeScript · Playwright Test (Web + API) · Appium + UiAutomator2 (client WebdriverIO) · Allure · npm |
+
+> ⚠️ Hệ thống là **Production dùng chung**. Test chỉ thao tác trên dữ liệu **do chính lượt chạy tạo** (tiền tố `DATA_PREFIX`) và dọn sạch sau khi chạy.
+
+## Cần có sẵn (prerequisites)
+
+| Công cụ | Dùng cho |
+|---|---|
+| Node.js 20 trở lên (đang dùng 24) + npm | Toàn bộ |
+| Google Chrome | Test Web (`channel: chrome`) |
+| 2 tài khoản A, B tự đăng ký trên hệ thống Book | Test quyền sở hữu dữ liệu |
+| Android SDK + emulator, app `com.anhtester.book`, Appium server + driver `uiautomator2` | Chỉ test Android |
+
+Không cần cài Allure hay Java lên máy để xem report.
+
+## Cài đặt
+
+```bash
+npm install
+npx playwright install chromium
+cp .env.example .env     # rồi điền tài khoản A, B (KHÔNG commit .env)
+```
+
+## Chạy test
+
+| Lệnh | Việc |
+|---|---|
+| `npm test` | API (tối đa 3 luồng) rồi Web (5 luồng) |
+| `npm run test:api` · `npm run test:web` | Từng nền tảng |
+| `npm run test:mobile` | Android — cần Appium server + emulator đang chạy |
+| `npm run smoke` | Chỉ các test `@Smoke` của API |
+| `npm run typecheck` | Kiểm tra TypeScript |
+| `npm run report` | Sinh và mở báo cáo Allure (cài cục bộ, không cần cài gì lên máy) |
+
+Mọi output nằm trong `reports/` (`allure-results/` · `allure-report/` · `html/` · `logs/` · `test-artifacts/`) và **không commit**.
+
+## Cấu trúc
+
+```text
+src/
+├─ api/            client/service layer + models (BookApi.ts) — tách khỏi test
+├─ pages/          Page Object (BasePage) — Web
+├─ screens/        Screen Object (BaseScreen) — Android
+├─ setup/          global-setup (thông tin môi trường cho Allure)
+├─ fixtures/       base (API + tài khoản tạm tự dọn) · web (ảnh cuối test) · mobile (phiên Appium)
+├─ utils/          env.config · logger · TestDataGenerator · allure.meta
+└─ tests/{api,web,mobile}/<module>/   test theo nền tảng
+capabilities.json  capabilities Android (không hard-code trong code)
+test-data/         dữ liệu data-driven JSON (VD auth/register-invalid-email.json)
+scripts/           run-suites.mjs (chạy tuần tự API → Web)
+docs/              bộ yêu cầu · test case · báo cáo review (đầu vào được cấp + sản phẩm các chặng)
+memories/          bộ nhớ dự án (xem memories/MEMORY.md)
+```
+
+## Quy ước
+
+- **Giữ nguyên TC ID** (`BK_AUTH_TC_xxx`, `BK_BOOK_TC_xxx`) làm label `testId`; không sửa Expected/bước của TC.
+- **`@KnownBug`**: viết đúng Expected, đánh `test.fail` kèm link bug trong `docs/bugs/_book-api/` — không hạ assert, không tính vào pass rate.
+- 5 luồng song song mặc định (`WORKERS`), API tối đa 3 (`API_WORKERS`) vì server dùng chung.
+- Không hard sleep; chờ theo điều kiện. Mọi test có metadata Allure (tên tiếng Việt, mô tả, severity, tags, `testId`) và ảnh cuối test (cả PASS lẫn FAIL).
+
+## Tiến độ
+
+| Ngày | Chặng | Trạng thái |
+|---|---|---|
+| 1 | 0 kit · 1 memories | ✅ |
+| 2 | 2 chọn case · 3 framework | ✅ khung chạy 1 lệnh (`npm test`) — báo cáo chọn TC ở `docs/testcases/_book-api/*/review/automation_review_*_20261221.md` |
+| 3–14 | script · review · chạy · report/CI · truy vết · README | ⏳ |
+
+## AI sinh gì – mình đã kiểm/sửa gì
+
+| Chặng | AI sinh | Mình kiểm / sửa |
+|---|---|---|
+| 0–1 | Dọn kit khỏi hệ thống cũ, viết lại `CLAUDE.md`/rules cho BK01, dựng `memories/` | Chọn bỏ Perfex CRM, xác nhận kit mới nhất; kiểm không có mật khẩu trong repo |
+| 2 | Chấm 191 TC theo bảng tiêu chí automation → chọn 43 API · 30 Web · 15 Android, loại có lý do | Yêu cầu đối chiếu với tiêu chí đề và bổ sung phần thiếu. _(Đọc danh sách chọn/loại: điền sau khi đã đọc)_ |
+| 3 | Khung Playwright TS + Allure + fixture + client API; test mẫu `BK_AUTH_TC_106` · data-driven `BK_AUTH_TC_064` (6 biến thể) | AI đã chạy `npm test` 2 lần liên tiếp đều xanh. _(Phần tự chạy thử và xem report: điền sau)_ |

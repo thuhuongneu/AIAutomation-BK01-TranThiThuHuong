@@ -1,0 +1,8 @@
+{
+  "platformName": "Android",
+  "appium:automationName": "UiAutomator2",
+  "appium:newCommandTimeout": 240,
+  "appium:autoGrantPermissions": true,
+  "appium:noReset": false,
+  "appium:systemPort": 8200
+}

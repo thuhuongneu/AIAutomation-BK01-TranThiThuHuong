@@ -2,6 +2,8 @@
 name: generate-automation-api
 description: Sinh automation API từ file test case API (docs/testcases/<module>/api/) — REST Assured / Playwright API / Pytest Requests / Supertest. Fixture 2 tài khoản cho BOLA/IDOR, dọn dữ liệu, attach request/response đã che, chạy và tự sửa đến khi PASS — không hạ assertion để né bug.
 ---
+> ⭐ **Áp dụng cho dự án BK01 (tuỳ biến 21-12-2026) — ưu tiên hơn phần còn lại của file này khi mâu thuẫn:** chỉ dùng **TypeScript** — Web + API = **Playwright Test** (`request` fixture cho API), Android = **Appium + UiAutomator2** với client **WebdriverIO** chạy trong fixture Playwright Test, Allure cục bộ (`npm run report`), npm. **Không** sinh Java / Selenium / TestNG / REST Assured / Maven / Pytest. Các ví dụ Java trong file chỉ minh hoạ khái niệm — viết bản TypeScript tương đương (xem `CLAUDE.md` mục "Nhật Ký Tuỳ Biến" và `.claude/rules/appium_rules.md`).
+
 
 > **Skill nền tảng cần nạp trước:** `skills-qa-automation-engineer` · `skills-test-data-generator` · `skills-requirements-analyzer` — đọc `.claude/skills/<tên-skill>/SKILL.md` của từng skill trước khi bắt đầu.
 

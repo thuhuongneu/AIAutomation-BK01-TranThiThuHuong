@@ -2,6 +2,8 @@
 name: skills-framework-architect
 description: Skill thiết kế và scaffold automation framework hoàn chỉnh cho Playwright, Selenium, và Appium — bao gồm project structure, base classes, config management, reporting, và CI/CD integration.
 ---
+> ⭐ **Áp dụng cho dự án BK01 (tuỳ biến 21-12-2026) — ưu tiên hơn phần còn lại của file này khi mâu thuẫn:** chỉ dùng **TypeScript** — Web + API = **Playwright Test** (`request` fixture cho API), Android = **Appium + UiAutomator2** với client **WebdriverIO** chạy trong fixture Playwright Test, Allure cục bộ (`npm run report`), npm. **Không** sinh Java / Selenium / TestNG / REST Assured / Maven / Pytest. Các ví dụ Java trong file chỉ minh hoạ khái niệm — viết bản TypeScript tương đương (xem `CLAUDE.md` mục "Nhật Ký Tuỳ Biến" và `.claude/rules/appium_rules.md`).
+
 
 # Framework Architect
 

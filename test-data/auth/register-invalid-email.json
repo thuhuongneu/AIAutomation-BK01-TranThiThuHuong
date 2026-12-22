@@ -1,0 +1,8 @@
+[
+  { "variant": "a", "label": "chuỗi không có @", "email": "khong-phai-email" },
+  { "variant": "b", "label": "thiếu tên miền", "email": "auto_auth@" },
+  { "variant": "c", "label": "thiếu phần tên", "email": "@auto.test" },
+  { "variant": "d", "label": "hai ký tự @", "email": "auto@auth@auto.test" },
+  { "variant": "e", "label": "có dấu cách", "email": "auto auth@auto.test" },
+  { "variant": "f", "label": "chuỗi SQL injection", "email": "' OR 1=1--" }
+]

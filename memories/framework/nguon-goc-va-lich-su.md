@@ -25,3 +25,5 @@ Kit `anhtester/claude-testing-skills` (repo riêng) → copy vào repo này: `CL
 | Ngày | Việc |
 |---|---|
 | 21-12-2026 | Chốt stack; bỏ CRM; dựng `.gitignore`, `.env.example`, `.env`; chưa có `package.json` |
+| 21-12-2026 | Ngày 2: dựng khung — `package.json` (Playwright 1.66, TypeScript 7, `allure` 3.34, `allure-playwright`, `webdriverio` 10, `dotenv`), `playwright.config.ts` (project `api`/`web`/`mobile`, workers theo project), `src/{api,fixtures,pages,screens,utils,tests}`, `capabilities.json`, `scripts/run-suites.mjs`; test mẫu `BK_AUTH_TC_106` + web `FRAMEWORK_WEB_SMOKE`; `npm test` xanh 2 lần liên tiếp. Chốt: WebdriverIO chạy trong fixture Playwright (chưa chạy thật với emulator — kiểm ở Ngày 7) |
+| 22-12-2026 | Bổ sung theo mục G/H của đề: `BasePage`/`BaseScreen` đủ navigate (web) · click/tap · type · getText · isVisible, mỗi thao tác là `test.step` + log; `TestDataGenerator.phone()`; `src/setup/global-setup.ts`; data-driven `test-data/auth/register-invalid-email.json` (`BK_AUTH_TC_064`, 6 biến thể PASS — `b`–`f` hết nghi vấn `@NeedsVerify`). CI để Ngày 10–11, Page/Screen cụ thể để Ngày 5 và 7 |

@@ -1,6 +1,6 @@
 # Đề BK01 và lịch 14 ngày
 
-> Cập nhật: 21-12-2026 · Nguồn: file Excel *Đăng ký dự án cuối khoá…* (chuẩn) + Word *Dự Án Cuối Khóa AI* — nằm **ngoài repo** ở `D:\AI_Testing_Automation_Course\`. Lệch nhau → tin Excel.
+> Cập nhật: 22-12-2026 · Nguồn: file Excel *Đăng ký dự án cuối khoá…* (chuẩn) + Word *Dự Án Cuối Khóa AI* — nằm **ngoài repo** ở `D:\AI_Testing_Automation_Course\`. Lệch nhau → tin Excel.
 
 ## Đề
 
@@ -33,8 +33,9 @@ Hết N2: framework chạy 1 lệnh · hết N7: đủ API 25 + Web 15 + Android
 | Ngày | Trạng thái |
 |---|---|
 | 0 | ✅ Repo + `.env` (2 tài khoản A/B, đã đăng nhập thử trên app) + app Android cài trên emulator `Pixel_9` |
-| 1 | 🔄 Dọn CRM, custom `CLAUDE.md`/`.claude`, dựng `memories/` — chờ người dùng duyệt `CLAUDE.md` rồi mới commit |
-| 2–14 | ⏳ Chưa làm |
+| 1 | ✅ Dọn CRM, custom `CLAUDE.md`/`.claude`, dựng `memories/` — commit `55c202b` · `b22c0ab`, đã push |
+| 2 | ✅ Chặng 2 chọn case + chặng 3 framework (đã bổ sung theo mục G/H, `npm test` xanh 2 lần) — commit `chặng 2: chọn case` · `chặng 3: framework`, chưa push |
+| 3–14 | ⏳ Chưa làm |
 
 ## Việc phải tự người dùng làm (agent không làm thay)
 
