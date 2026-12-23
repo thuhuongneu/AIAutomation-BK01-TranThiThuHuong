@@ -24,4 +24,11 @@
 
 ## Script / ứng dụng / flaky
 
-_(chưa có — ghi từ Ngày 3 trở đi: phân loại **script** vs **ứng dụng** vs **môi trường**; lỗi ứng dụng → `/create-bug-report`, đối chiếu `docs/bugs/_book-api/`, **không** sửa test cho xanh.)_
+| Loại | Hiện tượng | Nguyên nhân | Cách xử lý |
+|---|---|---|---|
+| Ứng dụng | 23-12-2026: `TC_073` · `074` · `081` đỏ (nhận `401`) | API đổi sau 19-09-2026: sai email / mật khẩu cùng trả `401`; `F-19` đã hết | Giữ Expected, ghi `auth/review/execution_notes_api_20261223.md`; đánh known issue qua `src/api/api-changes.ts` |
+| Ứng dụng | 23-12-2026: `TC_088` · `089` · `095` · `097` · `104` đỏ | API đổi body / câu thông báo 401. `F-16` · `F-17` đã được sửa | Như trên |
+| Script | Cookie từ lần đăng nhập tự dính sang request sau ("thiếu cookie" mà server vẫn nhận) | `APIRequestContext` giữ cookie jar | `BookApi` tạo context mới cho mỗi lượt gọi |
+| Script | Token lộ vào report | Thông điệp `expect` chứa body response thành tên step | Không đưa body vào message; body chỉ nằm trong attachment đã che |
+| Script | Sinh `allure-results/` ở gốc project | Truyền `--reporter=...,allure-playwright` đè cấu hình `resultsDir` | Không truyền `--reporter` khi cần report |
+| Môi trường | `TC_067` đỏ ngẫu nhiên | Server production có lúc trả lời > 2 giây | `API_SLA_MS=5000` |

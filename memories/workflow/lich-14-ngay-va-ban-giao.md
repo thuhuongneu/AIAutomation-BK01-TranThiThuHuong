@@ -35,7 +35,8 @@ Hết N2: framework chạy 1 lệnh · hết N7: đủ API 25 + Web 15 + Android
 | 0 | ✅ Repo + `.env` (2 tài khoản A/B, đã đăng nhập thử trên app) + app Android cài trên emulator `Pixel_9` |
 | 1 | ✅ Dọn CRM, custom `CLAUDE.md`/`.claude`, dựng `memories/` — commit `55c202b` · `b22c0ab`, đã push |
 | 2 | ✅ Chặng 2 chọn case + chặng 3 framework (đã bổ sung theo mục G/H, `npm test` xanh 2 lần) — commit `chặng 2: chọn case` · `chặng 3: framework`, chưa push |
-| 3–14 | ⏳ Chưa làm |
+| 3–4 | 🔄 API 43 TC đã viết (23-12-2026): 34 đạt, 1 known bug (TC_080), 8 TC lệch do API đổi đã đánh known issue (người dùng chốt), đã commit, chưa push |
+| 5–14 | ⏳ Chưa làm |
 
 ## Việc phải tự người dùng làm (agent không làm thay)
 

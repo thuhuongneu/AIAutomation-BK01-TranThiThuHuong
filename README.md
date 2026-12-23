@@ -73,7 +73,8 @@ memories/          bộ nhớ dự án (xem memories/MEMORY.md)
 |---|---|---|
 | 1 | 0 kit · 1 memories | ✅ |
 | 2 | 2 chọn case · 3 framework | ✅ khung chạy 1 lệnh (`npm test`) — báo cáo chọn TC ở `docs/testcases/_book-api/*/review/automation_review_*_20261221.md` |
-| 3–14 | script · review · chạy · report/CI · truy vết · README | ⏳ |
+| 3–4 | 4 script API | 🔄 đã viết 43 TC: 34 đạt · 1 lỗi đã biết · 8 fail do API đổi ([ghi nhận](docs/testcases/_book-api/auth/review/execution_notes_api_20261223.md)) — 8 TC lệch đánh known issue |
+| 5–14 | script Web/Android · review · chạy · report/CI · truy vết · README | ⏳ |
 
 ## AI sinh gì – mình đã kiểm/sửa gì
 
@@ -82,3 +83,4 @@ memories/          bộ nhớ dự án (xem memories/MEMORY.md)
 | 0–1 | Dọn kit khỏi hệ thống cũ, viết lại `CLAUDE.md`/rules cho BK01, dựng `memories/` | Chọn bỏ Perfex CRM, xác nhận kit mới nhất; kiểm không có mật khẩu trong repo |
 | 2 | Chấm 191 TC theo bảng tiêu chí automation → chọn 43 API · 30 Web · 15 Android, loại có lý do | Yêu cầu đối chiếu với tiêu chí đề và bổ sung phần thiếu. _(Đọc danh sách chọn/loại: điền sau khi đã đọc)_ |
 | 3 | Khung Playwright TS + Allure + fixture + client API; test mẫu `BK_AUTH_TC_106` · data-driven `BK_AUTH_TC_064` (6 biến thể) | AI đã chạy `npm test` 2 lần liên tiếp đều xanh. _(Phần tự chạy thử và xem report: điền sau)_ |
+| 4 | Script API 43 TC (part 01 + 02), bộ ghi request/response đã che, tự dọn tài khoản, bug report `TC_080` | Tự chạy `TC_095` trên VS Code, đối chiếu tag trong TC manual, quyết định đánh known issue cho 8 TC do API đổi |
