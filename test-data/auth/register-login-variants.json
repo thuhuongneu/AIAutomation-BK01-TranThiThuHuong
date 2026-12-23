@@ -1,0 +1,25 @@
+{
+  "tc068_names": [
+    { "variant": "a", "label": "thẻ script", "name": "<script>alert(1)</script>" },
+    { "variant": "b", "label": "chuỗi SQL injection", "name": "Robert'); DROP TABLE users;--" },
+    { "variant": "c", "label": "chuỗi NoSQL injection", "name": "{\"$gt\":\"\"}" },
+    { "variant": "d", "label": "10.000 ký tự", "name": "", "repeatA": 10000 }
+  ],
+  "tc073_passwords": [
+    { "variant": "a", "label": "sai hẳn", "password": "Sai@12345" },
+    { "variant": "b", "label": "chỉ khác hoa thường", "password": "auto@12345" },
+    { "variant": "c", "label": "thừa dấu cách cuối", "password": "Auto@12345 " }
+  ],
+  "tc077_emails": [
+    { "variant": "a", "label": "không có @", "email": "khong-phai-email" },
+    { "variant": "b", "label": "thiếu tên miền", "email": "auto_auth@" },
+    { "variant": "c", "label": "thiếu phần tên", "email": "@auto.test" },
+    { "variant": "d", "label": "hai ký tự @", "email": "auto@auth@auto.test" }
+  ],
+  "tc081_passwords": [
+    { "variant": "a", "label": "OR 1=1 có nháy", "password": "' OR '1'='1" },
+    { "variant": "b", "label": "OR 1=1 kèm chú thích", "password": "' OR 1=1--" },
+    { "variant": "c", "label": "object $ne", "password": { "$ne": null } },
+    { "variant": "d", "label": "10.000 ký tự", "password": "", "repeatA": 10000 }
+  ]
+}

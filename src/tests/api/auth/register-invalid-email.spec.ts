@@ -1,5 +1,5 @@
 import { test, expect } from '../../../fixtures/base.fixture';
-import type { LoginResponse } from '../../../api/models/auth.models';
+import { expectResponse } from '../../../api/assertions';
 import { describeTest } from '../../../utils/allure.meta';
 import { TestDataGenerator } from '../../../utils/TestDataGenerator';
 import variants from '../../../../test-data/auth/register-invalid-email.json';
@@ -17,33 +17,15 @@ test.describe('AUTH · API · Đăng ký với email sai định dạng', () => 
         tags: ['API', 'Regression', 'Security', 'NeedsVerify', 'auth'],
       });
 
-      const password = 'Auto@12345';
-      let status = 0;
+      const response = await test.step('Act: Đăng ký với email sai định dạng', () =>
+        bookApi.register({ name: TestDataGenerator.name('tc064'), email, password: 'Auto@12345' }));
 
-      try {
-        const response = await test.step('Act: Đăng ký với email sai định dạng', async () => {
-          const result = await bookApi.register({ name: TestDataGenerator.name('tc064'), email, password });
-          status = result.status();
-          return result;
-        });
-
-        await test.step('Assert: Bị từ chối 422 và báo lỗi ở trường email', async () => {
-          expect(status, 'Email sai định dạng phải bị từ chối với 422').toBe(422);
-          const body = (await response.json()) as { fields?: { email?: string[] } };
-          expect(body.fields?.email?.join(' '), 'fields.email phải nêu lỗi định dạng').toContain(
-            "Property 'email' should be email",
-          );
-        });
-      } finally {
-        if (status === 201) {
-          await test.step('Cleanup: Xoá tài khoản lỡ được tạo', async () => {
-            const login = await bookApi.login({ email, password });
-            const { accessToken } = (await login.json()) as LoginResponse;
-            const info = await bookApi.meInfo(accessToken);
-            await bookApi.deleteUser(accessToken, info.id);
-          });
-        }
-      }
+      await test.step('Assert: Bị từ chối 422 và báo lỗi ở trường email', async () => {
+        const body = await expectResponse<{ fields?: { email?: string[] } }>(bookApi.recorder, response, 422);
+        expect(body.fields?.email?.join(' '), 'fields.email phải nêu lỗi định dạng').toContain(
+          "Property 'email' should be email",
+        );
+      });
     });
   }
 });
