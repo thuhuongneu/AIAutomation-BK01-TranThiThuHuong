@@ -1,5 +1,6 @@
 import type { APIRequestContext, APIResponse } from '@playwright/test';
 import { env } from '../utils/env.config';
+import type { ApiRecorder } from './ApiRecorder';
 import type { BookBody, LoginBody, LoginResponse, RegisterBody, UserInfo } from './models/auth.models';
 
 /**
@@ -7,50 +8,69 @@ import type { BookBody, LoginBody, LoginResponse, RegisterBody, UserInfo } from 
  * Mỗi hàm trả APIResponse thô để test tự assert status/header/body.
  */
 export class BookApi {
-  constructor(private readonly request: APIRequestContext) {}
+  constructor(
+    /** Mỗi lượt gọi dùng context riêng để cookie không tự dính sang request sau. */
+    private readonly newContext: () => Promise<APIRequestContext>,
+    readonly recorder: ApiRecorder,
+  ) {}
 
   private url(path: string): string {
     return `${env.apiBaseUrl}${path}`;
+  }
+
+  private send(method: string, path: string, options: { data?: unknown; headers?: Record<string, string> } = {}): Promise<APIResponse> {
+    return this.recorder.record(method, path, options, async () =>
+      (await this.newContext()).fetch(this.url(path), { method, ...options }),
+    );
   }
 
   private bearer(token: string): Record<string, string> {
     return { Authorization: `Bearer ${token}` };
   }
 
+  private auth(token?: string): Record<string, string> {
+    return token ? this.bearer(token) : {};
+  }
+
   register(body: RegisterBody): Promise<APIResponse> {
-    return this.request.post(this.url('/api/register'), { data: body });
+    return this.send('POST', '/api/register', { data: body });
   }
 
   login(body: LoginBody, headers: Record<string, string> = {}): Promise<APIResponse> {
-    return this.request.post(this.url('/api/login'), { data: body, headers });
+    return this.send('POST', '/api/login', { data: body, headers });
   }
 
-  me(token?: string): Promise<APIResponse> {
-    return this.request.get(this.url('/api/me'), { headers: token ? this.bearer(token) : {} });
+  me(token?: string, headers: Record<string, string> = {}): Promise<APIResponse> {
+    return this.send('GET', '/api/me', { headers: { ...this.auth(token), ...headers } });
   }
 
-  logout(token?: string): Promise<APIResponse> {
-    return this.request.delete(this.url('/api/logout'), { headers: token ? this.bearer(token) : {} });
+  logout(token?: string, headers: Record<string, string> = {}): Promise<APIResponse> {
+    return this.send('DELETE', '/api/logout', { headers: { ...this.auth(token), ...headers } });
+  }
+
+  /** Gửi nguyên văn header Authorization (kiểm token sai định dạng). */
+  logoutWithHeader(authorization: string): Promise<APIResponse> {
+    return this.send('DELETE', '/api/logout', { headers: { Authorization: authorization } });
   }
 
   refetchToken(headers: Record<string, string> = {}): Promise<APIResponse> {
-    return this.request.post(this.url('/api/refetch-token'), { headers });
+    return this.send('POST', '/api/refetch-token', { headers });
   }
 
-  updateProfile(token: string, body: Record<string, unknown>): Promise<APIResponse> {
-    return this.request.patch(this.url('/api/profile'), { data: body, headers: this.bearer(token) });
+  updateProfile(token: string | undefined, body: Record<string, unknown>): Promise<APIResponse> {
+    return this.send('PATCH', '/api/profile', { data: body, headers: this.auth(token) });
   }
 
   deleteUser(token: string, id: string): Promise<APIResponse> {
-    return this.request.delete(this.url(`/api/user/${id}`), { headers: this.bearer(token) });
+    return this.send('DELETE', `/api/user/${id}`, { headers: this.bearer(token) });
   }
 
   createBook(token: string, body: BookBody): Promise<APIResponse> {
-    return this.request.post(this.url('/api/book'), { data: body, headers: this.bearer(token) });
+    return this.send('POST', '/api/book', { data: body, headers: this.bearer(token) });
   }
 
   deleteBook(token: string, id: string): Promise<APIResponse> {
-    return this.request.delete(this.url(`/api/book/${id}`), { headers: this.bearer(token) });
+    return this.send('DELETE', `/api/book/${id}`, { headers: this.bearer(token) });
   }
 
   async loginToken(email: string, password: string): Promise<string> {

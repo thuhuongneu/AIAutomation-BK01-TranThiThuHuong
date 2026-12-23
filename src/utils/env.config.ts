@@ -31,6 +31,7 @@ export const env = {
   dataPrefix: optional('DATA_PREFIX', 'bk01_huong'),
   workers: toInt('WORKERS', 5),
   apiWorkers: toInt('API_WORKERS', 3),
+  apiSlaMs: toInt('API_SLA_MS', 5000),
   appiumUrl: optional('APPIUM_URL', 'http://127.0.0.1:4723'),
   androidDeviceName: optional('ANDROID_DEVICE_NAME', 'emulator-5554'),
   androidAppPackage: optional('ANDROID_APP_PACKAGE', 'com.anhtester.book'),
