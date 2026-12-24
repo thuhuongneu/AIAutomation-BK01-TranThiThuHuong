@@ -1,3 +1,5 @@
+import { basename } from 'node:path';
+import { test } from '@playwright/test';
 import * as allure from 'allure-js-commons';
 
 export type Severity = 'blocker' | 'critical' | 'normal' | 'minor' | 'trivial';
@@ -14,9 +16,23 @@ export interface TestMeta {
   issue?: string;
 }
 
+/** Nhóm chức năng trong report theo tên file spec; số đầu giữ thứ tự luồng người dùng. */
+const FEATURES: [prefix: string, feature: string][] = [
+  ['home', '0. Kiểm tra khung chạy'],
+  ['register', '1. Đăng ký'],
+  ['login', '2. Đăng nhập · Đăng xuất'],
+  ['session', '3. Phiên làm việc (token, đăng xuất)'],
+  ['profile', '4. Hồ sơ · Đổi mật khẩu'],
+];
+
 /** Gọi ở đầu mỗi test để điền đủ 5 metadata bắt buộc của reporting_rules.md. */
 export async function describeTest(meta: TestMeta): Promise<void> {
-  await allure.displayName(meta.title);
+  const file = basename(test.info().file);
+  const feature = FEATURES.find(([prefix]) => file.startsWith(prefix))?.[1] ?? file;
+  await allure.epic(meta.tags.includes('API') ? 'API' : 'Web');
+  await allure.feature(feature);
+  // TC ID đứng đầu tên để report xếp theo mã.
+  await allure.displayName(`${meta.tcId} · ${meta.title}`);
   await allure.description(meta.description);
   await allure.severity(meta.severity);
   await allure.label('testId', meta.tcId);
