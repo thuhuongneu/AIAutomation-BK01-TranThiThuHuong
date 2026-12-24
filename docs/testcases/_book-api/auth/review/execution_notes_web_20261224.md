@@ -16,6 +16,10 @@ Google Chrome, viewport `1600×750`, `en-US`, **2 luồng** (5 cửa sổ headed
 
 Expected **giữ nguyên**. `src/utils/ui-changes.ts` chỉ đánh `test.fail` khi giao diện đúng là hành vi mới ở bảng trên; hành vi khác vẫn làm test đỏ. Đề nghị người phụ trách TC chạy delta hoặc chốt đây là lỗi.
 
+## 1b. Part 02 — đăng ký (9 TC, 14 test)
+
+Hai lượt liên tiếp: 14/14 đạt. `BK_AUTH_TC_154` (a · b) gắn `@KnownBug` nhưng lỗi **không còn tái hiện**: web báo `Name must be at most 191 characters.` từ 192 ký tự (đọc trên trang 24-12-2026). Script giữ tag, không đánh `test.fail`, không mở bug.
+
 ## 2. Đổi quyền trên `/api/user` ảnh hưởng dữ liệu test
 
 Spec online 24-12-2026: tài khoản chỉ sửa / xoá được **chính nó** (`403` với người khác), không tự khoá được. Tài khoản tạo ra ở trạng thái khoá **không ai xoá được**.

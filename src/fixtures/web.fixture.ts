@@ -1,11 +1,13 @@
 import { DashboardPage } from '../pages/DashboardPage';
 import { SignInPage } from '../pages/SignInPage';
+import { SignUpPage } from '../pages/SignUpPage';
 import { test as base, expect, type TempAccount } from './base.fixture';
 
 interface WebFixtures {
   autoScreenshot: void;
   signInPage: SignInPage;
   dashboardPage: DashboardPage;
+  signUpPage: SignUpPage;
   /** Tạo tài khoản tạm qua API rồi đăng nhập trên giao diện (trạng thái W1). */
   signedIn: (label: string, password?: string) => Promise<TempAccount>;
 }
@@ -33,6 +35,10 @@ export const test = base.extend<WebFixtures>({
 
   dashboardPage: async ({ page }, use) => {
     await use(new DashboardPage(page));
+  },
+
+  signUpPage: async ({ page }, use) => {
+    await use(new SignUpPage(page));
   },
 
   signedIn: async ({ createAccount, signInPage, dashboardPage }, use) => {
