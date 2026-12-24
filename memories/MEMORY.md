@@ -43,3 +43,4 @@
 | 21-12-2026 | Khởi tạo bộ nhớ ban đầu từ `docs/**/README.md` (số liệu đến 20-10-2026) |
 | 21-12-2026 | Ngày 1: bỏ hệ thống Perfex CRM (backup ngoài repo), dựng lại theo cấu trúc đề BK01 — `framework/` `systems/` `testcases/` `toolkit/` `user/` `workflow/` `mobile/` |
 | 21-12-2026 | Ngày 2: chọn TC automation (43 API · 30 Web · 15 Android) + dựng khung Playwright TS; sửa banner BK01 cho 5 skill sinh code. Thêm kết quả vào `testcases/nguon-tc-va-quy-tac.md`, `framework/*`, `workflow/*` |
+| 24-12-2026 | Chặng 5 Web xong: ghi bẫy Web vào `framework/loi-da-gap-va-cach-sua.md`, tiến độ vào `workflow/*` |
