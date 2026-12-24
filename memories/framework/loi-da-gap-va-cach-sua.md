@@ -32,3 +32,9 @@
 | Script | Token lộ vào report | Thông điệp `expect` chứa body response thành tên step | Không đưa body vào message; body chỉ nằm trong attachment đã che |
 | Script | Sinh `allure-results/` ở gốc project | Truyền `--reporter=...,allure-playwright` đè cấu hình `resultsDir` | Không truyền `--reporter` khi cần report |
 | Môi trường | `TC_067` đỏ ngẫu nhiên | Server production có lúc trả lời > 2 giây | `API_SLA_MS=5000` |
+| Môi trường | 24-12-2026: Web headed 5 luồng làm Chrome crash (`0xC000012D`), máy đơ | Thiếu bộ nhớ | Người dùng yêu cầu **headless mặc định**; xem thì `--headed --workers=1` |
+| Script | Toast sonner không có `data-type` | — | Phân biệt thành công / lỗi bằng màu icon (`src/utils/web-assertions.ts`) |
+| Script | Bấm avatar không mở menu | Header đang ở trạng thái khách | Lọc nút có chữ cái (`DashboardPage.openAccountMenu`) |
+| Ứng dụng | Bấm Logout khi trang còn tải thì `DELETE /api/logout` bị huỷ | — | Chờ `networkidle` trước khi Logout (`TC_115`) |
+| Ứng dụng | Sau đăng xuất từ My Profile, Sign in lúc có lúc không kèm `?redirect=` | — | Mở lại `/sign-in` trước khi đăng nhập |
+| Ứng dụng | 24-12-2026: `/api/user` chỉ sửa / xoá được chính mình; tài khoản tạo ở trạng thái khoá **không xoá được** | Đổi quyền API | Không tạo tài khoản khoá mới; dùng lại `test-data/auth/locked-account.json` |

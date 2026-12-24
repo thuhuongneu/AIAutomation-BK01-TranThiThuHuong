@@ -44,9 +44,9 @@ export class SignUpPage extends BasePage {
   /** Chọn Division → Ward → nhập Address (mỗi ô chỉ bật khi ô trước đã có giá trị). */
   async fillAddress(division: string, ward: string, address: string): Promise<void> {
     await this.type(this.divisionInput, division, 'Division');
-    await this.click(this.page.getByRole('option', { name: division, exact: true }), `Division ${division}`);
+    await this.click(this.page.getByRole('option', { name: division }), `Division ${division}`);
     await this.type(this.wardInput, ward, 'Ward');
-    await this.click(this.page.getByRole('option', { name: ward, exact: true }), `Ward ${ward}`);
+    await this.click(this.page.getByRole('option', { name: ward }), `Ward ${ward}`);
     await this.type(this.addressInput, address, 'Address');
   }
 

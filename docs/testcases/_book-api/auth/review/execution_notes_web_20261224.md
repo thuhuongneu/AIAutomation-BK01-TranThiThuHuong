@@ -20,6 +20,27 @@ Expected **giữ nguyên**. `src/utils/ui-changes.ts` chỉ đánh `test.fail` k
 
 Hai lượt liên tiếp: 14/14 đạt. `BK_AUTH_TC_154` (a · b) gắn `@KnownBug` nhưng lỗi **không còn tái hiện**: web báo `Name must be at most 191 characters.` từ 192 ký tự (đọc trên trang 24-12-2026). Script giữ tag, không đánh `test.fail`, không mở bug.
 
+## 1c. Part 03 — hồ sơ · đổi mật khẩu (10 TC, 11 test)
+
+Hai lượt headless liên tiếp: 11/11 chạy đúng dự kiến. Theo TC: **4 đạt** (`175` `176` `180` `186`) · 6 TC lệch.
+
+| TC ID | Expected của TC | Thực tế 24-12-2026 |
+|---|---|---|
+| `BK_AUTH_TC_172` | Dòng định dạng ảnh có `*.svg` | Không còn `*.svg` |
+| `BK_AUTH_TC_174` | `PATCH /api/profile` gửi đủ 7 khoá | 5 khoá (không gửi `password`, `password_old` khi không đổi mật khẩu) |
+| `BK_AUTH_TC_182` | `Invalid data.` | `Old password is incorrect.` (mật khẩu cũ vẫn dùng được — đúng) |
+| `BK_AUTH_TC_184` | `PATCH` rồi `DELETE /api/logout` | Chỉ `PATCH` (trả `requireLogin: true`), web tự về Sign in. Chưa kiểm token cũ có bị thu hồi phía server không |
+| `BK_AUTH_TC_185` | `Invalid password.` | `Invalid email or password.` |
+| `BK_AUTH_TC_188` | `Email already exists.` | `Email is already in use.` (email không đổi — đúng) |
+
+- `BK_AUTH_TC_176` (a · b) gắn `@KnownBug` nhưng lỗi **không còn tái hiện**: không đánh `test.fail`, không mở bug.
+- Sau khi tự đăng xuất do đổi mật khẩu, URL Sign in còn `?redirect=` nên đăng nhập lại sẽ về My Profile. `TC_185` · `186` mở lại `/sign-in` trước khi đăng nhập.
+- Đăng xuất từ My Profile: URL Sign in **lúc có lúc không** kèm `?redirect=` (`TC_182` đỏ 1 lần vì vậy trước khi sửa script).
+
+## Tổng Web (30 TC)
+
+18 đạt · 1 lỗi đã biết (`131`) · 11 lệch do giao diện / API đổi.
+
 ## 2. Đổi quyền trên `/api/user` ảnh hưởng dữ liệu test
 
 Spec online 24-12-2026: tài khoản chỉ sửa / xoá được **chính nó** (`403` với người khác), không tự khoá được. Tài khoản tạo ra ở trạng thái khoá **không ai xoá được**.

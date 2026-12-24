@@ -28,6 +28,20 @@ export class DashboardPage extends BasePage {
     await this.click(this.accountButton.filter({ hasText: /\S/ }), 'nút avatar');
   }
 
+  async openProfile(): Promise<void> {
+    await this.openAccountMenu();
+    await this.click(this.page.getByRole('menuitem', { name: 'Profile' }), 'Profile');
+  }
+
+  async openDashboard(): Promise<void> {
+    await this.click(this.dashboardMenuItem, 'mục Dashboard');
+  }
+
+  /** Email hiển thị trong menu tài khoản đang mở. */
+  accountEmail(email: string): Locator {
+    return this.page.getByText(email, { exact: true });
+  }
+
   async logout(): Promise<void> {
     await this.openAccountMenu();
     await this.click(this.logoutButton, 'Logout');
