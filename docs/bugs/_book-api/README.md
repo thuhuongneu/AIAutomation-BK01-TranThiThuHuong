@@ -18,6 +18,7 @@
 | Mã bug | Module | Nền tảng | Tiêu đề ngắn | Severity | Priority | Trạng thái | TC liên quan | Ngày phát hiện |
 |---|---|---|---|---|---|---|---|---|
 | [BUG_auth_1798022829_TC080](auth/api/BUG_auth_1798022829_TC080.md) | `AUTH` | `api` | Cookie `accessToken` thiếu `HttpOnly` · `Secure` · `SameSite` | 🟠 Major | P2 | 🔴 **Đang mở** | `BK_AUTH_TC_080` — `REQ-BK-AUTH-22` | 23-12-2026 |
+| [BUG_auth_1798087000_TC131](auth/web/BUG_auth_1798087000_TC131.md) | `AUTH` | `web` | Đăng nhập từ Sign in có `redirect` làm mất query URL gốc | 🟡 Minor | P2 | 🔴 **Đang mở** | `BK_AUTH_TC_131` — `REQ-BK-AUTH-97` | 24-12-2026 |
 | [BUG_user_1792454701_TC152](user/mobile/BUG_user_1792454701_TC152.md) | `USER` | `mobile` | Update user trên Android báo `Error in processing request`, không lưu | 🔴 Critical | P1 | 🔴 **Đang mở** | `BK_USER_TC_152` (a · b) — `REQ-BK-USER-129` | 20-10-2026 |
 | [BUG_book_1792454702_TC143](book/mobile/BUG_book_1792454702_TC143.md) | `BOOK` | `mobile` | Create book trên Android chỉ hiện `Uploading book...` rồi mất, không tạo sách | 🔴 Critical | P1 | 🔴 **Đang mở** | `BK_BOOK_TC_143` — `REQ-BK-BOOK-147` | 26-09-2026 |
 | [BUG_book_1792454703_TC187](book/mobile/BUG_book_1792454703_TC187.md) | `BOOK` | `mobile` | Save changes trên Android thất bại hiện thông báo lỗi rỗng (chỉ `!`) | 🟡 Minor | P2 | 🔴 **Đang mở** | `BK_BOOK_TC_187` — `REQ-BK-BOOK-155` | 20-10-2026 |
@@ -31,7 +32,7 @@
 
 | Trạng thái | Số lượng | Ý nghĩa |
 |---|---|---|
-| 🔴 Đang mở | 5 | Đã xác nhận, chưa fix |
+| 🔴 Đang mở | 6 | Đã xác nhận, chưa fix |
 | 🟡 Đã fix, chờ retest | 0 | Dev báo fix xong → chạy `/retest-fixed-bugs` |
 | 🟢 Đã đóng | 0 | Retest FIXED |
 | ⚪ Đóng — không phải lỗi | 0 | Kiểm chứng lại cho thấy là hành vi đúng thiết kế |
@@ -53,5 +54,6 @@
 
 | Ngày | Thay đổi |
 |---|---|
+| 24-12-2026 | Thêm BUG_auth_1798087000_TC131 (mất query khi redirect, chạy automation Web) |
 | 23-12-2026 | Thêm BUG_auth_1798022829_TC080 (lỗi `F-03`, chạy automation API) |
 | 20-10-2026 | Khởi tạo danh mục namespace `_book-api`. `/create-bug-report` cho cụm lỗi ghi dữ liệu trên Android (chốt lỗi theo `DEMO-AMB-2609` · `DEMO-AMB-2010`): mở 4 bug — `USER` TC_152 · `BOOK` TC_143 · `BOOK` TC_187 · `AUTH` REQ-122 (chưa có TC). Không đẩy Jira |

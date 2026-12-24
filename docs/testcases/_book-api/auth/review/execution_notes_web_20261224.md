@@ -1,0 +1,28 @@
+# Ghi nhận khi chạy automation — `AUTH` · Web — 24-12-2026
+
+Google Chrome, viewport `1600×750`, `en-US`, **2 luồng** (5 cửa sổ headed làm Chrome crash vì máy hết bộ nhớ: mã `0xC000012D`). Theo yêu cầu người dùng, Web chạy **headless** mặc định (xem cần thì `--headed`).
+
+## 1. Part 01 — đăng nhập · phiên · đăng xuất (11 TC, 13 test)
+
+13/13 chạy đúng dự kiến ở 2 lượt headed và 2 lượt headless liên tiếp. Theo TC: **5 đạt** (`115` `116` `117` `130` `134`) · 1 lỗi đã biết (`131`) · 5 TC lệch do giao diện / API đổi:
+
+| TC ID | Expected của TC | Thực tế 24-12-2026 |
+|---|---|---|
+| `BK_AUTH_TC_112` | Menu trái `Dashboard · User · Book · Promotion · File · Database` | `Dashboard · User · Book · Category · Promotion` |
+| `BK_AUTH_TC_113` | Đoạn chào tiếng Việt `Bạn có thể quản lý…` | Tiếng Anh `You can manage users, books…` |
+| `BK_AUTH_TC_122` (a · b · c) | Toast `Invalid password.` | `Invalid email or password.` |
+| `BK_AUTH_TC_123` | Toast `User not found.` | `Invalid email or password.` |
+| `BK_AUTH_TC_137` | Sau Logout, Local Storage không còn khoá nào | Còn `book-anhtester:cart` (giỏ hàng; token đã xoá) |
+
+Expected **giữ nguyên**. `src/utils/ui-changes.ts` chỉ đánh `test.fail` khi giao diện đúng là hành vi mới ở bảng trên; hành vi khác vẫn làm test đỏ. Đề nghị người phụ trách TC chạy delta hoặc chốt đây là lỗi.
+
+## 2. Đổi quyền trên `/api/user` ảnh hưởng dữ liệu test
+
+Spec online 24-12-2026: tài khoản chỉ sửa / xoá được **chính nó** (`403` với người khác), không tự khoá được. Tài khoản tạo ra ở trạng thái khoá **không ai xoá được**.
+
+- `BK_AUTH_TC_134` dùng lại **một** tài khoản khoá có sẵn (`test-data/auth/locked-account.json`), không tạo mới mỗi lượt.
+- Tài khoản đó do lần khảo sát 24-12-2026 tạo ra và là bản ghi test còn sót trên server.
+
+## 3. Quan sát khác
+
+- `BK_AUTH_TC_115`: bấm `Logout` khi trang `/book-management` còn đang tải thì request `DELETE /api/logout` có lần kết thúc không có phản hồi (bị huỷ), app vẫn về Sign in. Script chờ trang tải xong rồi mới Logout. Chưa kiểm token phía server có bị thu hồi trong trường hợp đó không.

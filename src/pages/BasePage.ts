@@ -16,6 +16,15 @@ export abstract class BasePage {
 
   protected abstract readonly path: string;
 
+  /** Thông báo nổi ở góc trên bên phải; tự đóng sau ≈ 3 giây nên assert ngay sau thao tác. */
+  toast(message: string): Locator {
+    return this.anyToast.filter({ hasText: message });
+  }
+
+  get anyToast(): Locator {
+    return this.page.locator('[data-sonner-toast]');
+  }
+
   async navigate(): Promise<void> {
     await this.action(`Mở trang ${this.path}`, async () => {
       await this.page.goto(`${env.webBaseUrl}${this.path}`);

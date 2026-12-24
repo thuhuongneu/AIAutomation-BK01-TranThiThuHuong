@@ -43,7 +43,9 @@ export default defineConfig({
         baseURL: env.webBaseUrl,
         browserName: 'chromium',
         channel: 'chrome',
-        headless: isCI,
+        locale: 'en-US',
+        // Chạy ẩn mặc định (máy yếu không chịu được nhiều cửa sổ); cần xem thì thêm --headed.
+        headless: true,
         viewport: isCI ? { width: 1920, height: 1080 } : { width: 1600, height: 750 },
         trace: 'retain-on-failure',
       },

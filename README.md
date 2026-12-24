@@ -35,6 +35,7 @@ cp .env.example .env     # rồi điền tài khoản A, B (KHÔNG commit .env)
 |---|---|
 | `npm test` | API (tối đa 3 luồng) rồi Web (5 luồng) |
 | `npm run test:api` · `npm run test:web` | Từng nền tảng |
+| `npm run test:web -- --headed` | Web mở trình duyệt để xem (mặc định chạy ẩn) |
 | `npm run test:mobile` | Android — cần Appium server + emulator đang chạy |
 | `npm run smoke` | Chỉ các test `@Smoke` của API |
 | `npm run typecheck` | Kiểm tra TypeScript |

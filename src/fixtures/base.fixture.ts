@@ -25,7 +25,7 @@ function writeLedger(line: string): void {
 /** Xoá mọi tài khoản mà test đăng ký được (201), bằng token của chính tài khoản đó. */
 async function cleanupAccounts(api: BookApi): Promise<void> {
   const leftovers: string[] = [];
-  for (const { email, passwords, deletedByTest } of [...api.recorder.registered].reverse()) {
+  for (const { email, passwords, deletedByTest, optional } of [...api.recorder.registered].reverse()) {
     writeLedger(`CREATED ${email}`);
     if (deletedByTest) {
       writeLedger(`DELETED_BY_TEST ${email}`);
@@ -36,6 +36,10 @@ async function cleanupAccounts(api: BookApi): Promise<void> {
       if (login.status() !== 200) {
         login = await api.login({ email, password });
       }
+    }
+    if (login.status() !== 200 && optional) {
+      writeLedger(`NOT_CREATED_${login.status()} ${email}`);
+      continue;
     }
     if (login.status() !== 200) {
       writeLedger(`LOGIN_${login.status()} ${email}`);

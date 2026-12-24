@@ -10,6 +10,8 @@ export interface Registered {
   /** Gồm cả mật khẩu mới nếu test đổi mật khẩu, để vẫn dọn được. */
   passwords: string[];
   deletedByTest: boolean;
+  /** Tạo qua giao diện: có thể test dừng trước khi tài khoản được tạo. */
+  optional?: boolean;
 }
 
 const SECRET_KEYS = /^(password|password_old|accessToken|refetchToken|authorization|cookie)$/i;
@@ -52,6 +54,11 @@ export class ApiRecorder {
     this.trackAccount(path, options, response);
     this.exchanges.push(await this.describe(method, path, options, response, duration));
     return response;
+  }
+
+  /** Khai báo tài khoản sắp tạo qua giao diện để fixture dọn sau test. */
+  trackUiAccount(email: string, password: string): void {
+    this.registered.push({ email, passwords: [password], deletedByTest: false, optional: true });
   }
 
   addPassword(email: string, password: string): void {
