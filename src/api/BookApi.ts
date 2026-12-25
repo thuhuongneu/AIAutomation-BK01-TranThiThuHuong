@@ -69,6 +69,10 @@ export class BookApi {
     return this.send('POST', '/api/book', { data: body, headers: this.bearer(token) });
   }
 
+  searchBooks(search: Record<string, unknown>): Promise<APIResponse> {
+    return this.send('GET', `/api/book?search=${encodeURIComponent(JSON.stringify(search))}`);
+  }
+
   deleteBook(token: string, id: string): Promise<APIResponse> {
     return this.send('DELETE', `/api/book/${id}`, { headers: this.bearer(token) });
   }

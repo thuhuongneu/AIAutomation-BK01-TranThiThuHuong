@@ -53,7 +53,16 @@ export default defineConfig({
     {
       name: 'mobile',
       testDir: './src/tests/mobile',
-      timeout: 120_000,
+      timeout: 300_000,
+      // `page` chỉ dùng cho bước Web của TC E2E.
+      use: {
+        baseURL: env.webBaseUrl,
+        browserName: 'chromium',
+        channel: 'chrome',
+        locale: 'en-US',
+        headless: true,
+        viewport: { width: 1600, height: 750 },
+      },
     },
   ],
 });

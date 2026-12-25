@@ -2,7 +2,7 @@ import { test } from '@playwright/test';
 import type { MobileDriver } from '../fixtures/mobile.fixture';
 import { createLogger } from '../utils/logger';
 
-type MobileElement = ReturnType<MobileDriver['$']>;
+export type MobileElement = ReturnType<MobileDriver['$']>;
 
 const DEFAULT_TIMEOUT_MS = 15_000;
 
@@ -13,13 +13,53 @@ const DEFAULT_TIMEOUT_MS = 15_000;
 export abstract class BaseScreen {
   private readonly log = createLogger(this.constructor.name);
 
-  protected constructor(protected readonly driver: MobileDriver) {}
+  constructor(protected readonly driver: MobileDriver) {}
+
+  /** id của thẻ HTML trong WebView hiện ra thành resource-id Android (không kèm package). */
+  byResourceId(id: string): MobileElement {
+    return this.driver.$(`android=new UiSelector().resourceId("${id}")`);
+  }
+
+  byResourceIdPattern(pattern: string): MobileElement {
+    return this.driver.$(`android=new UiSelector().resourceIdMatches("${pattern}")`);
+  }
+
+  byTextContains(text: string): MobileElement {
+    return this.driver.$(`android=new UiSelector().textContains("${text}")`);
+  }
+
+  /** Vuốt trong vùng nội dung (chừa header và thanh điều hướng đáy). */
+  async swipeContent(direction: 'up' | 'down', percent = 0.6): Promise<void> {
+    const { width, height } = await this.driver.getWindowSize();
+    await this.driver.execute('mobile: scrollGesture', {
+      left: Math.round(width * 0.05),
+      top: Math.round(height * 0.25),
+      width: Math.round(width * 0.9),
+      height: Math.round(height * 0.55),
+      direction,
+      percent,
+    });
+  }
+
+  /** Cuộn từng đoạn tới khi phần tử hiện ra. `down` = xem nội dung phía dưới. */
+  async scrollTo(target: MobileElement, description: string, direction: 'up' | 'down' = 'down'): Promise<MobileElement> {
+    await this.action(`Cuộn tới ${description}`, async () => {
+      for (let attempt = 0; attempt < 30; attempt += 1) {
+        if (await target.isDisplayed()) {
+          return;
+        }
+        await this.swipeContent(direction);
+      }
+      throw new Error(`Cuộn 30 lần vẫn không thấy ${description}`);
+    });
+    return target;
+  }
 
   protected byAccessibilityId(id: string): MobileElement {
     return this.driver.$(`~${id}`);
   }
 
-  protected byText(text: string): MobileElement {
+  byText(text: string): MobileElement {
     return this.driver.$(`android=new UiSelector().text("${text}")`);
   }
 
@@ -30,7 +70,7 @@ export abstract class BaseScreen {
     );
   }
 
-  protected async tap(target: MobileElement, description: string): Promise<void> {
+  async tap(target: MobileElement, description: string): Promise<void> {
     await this.action(`Chạm ${description}`, async () => {
       await this.waitUntilDisplayed(target, description);
       await target.click();

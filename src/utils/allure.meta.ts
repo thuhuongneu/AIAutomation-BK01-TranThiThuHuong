@@ -23,13 +23,17 @@ const FEATURES: [prefix: string, feature: string][] = [
   ['login', '2. Đăng nhập · Đăng xuất'],
   ['session', '3. Phiên làm việc (token, đăng xuất)'],
   ['profile', '4. Hồ sơ · Đổi mật khẩu'],
+  ['book-list', '5. Sách · Danh sách, chi tiết, chế độ khách'],
+  ['book-filter', '6. Sách · Sắp xếp, tìm, lọc, mất mạng'],
+  ['book-delete', '7. Sách · Xoá'],
+  ['e2e', '8. E2E liên nền tảng'],
 ];
 
 /** Gọi ở đầu mỗi test để điền đủ 5 metadata bắt buộc của reporting_rules.md. */
 export async function describeTest(meta: TestMeta): Promise<void> {
   const file = basename(test.info().file);
   const feature = FEATURES.find(([prefix]) => file.startsWith(prefix))?.[1] ?? file;
-  await allure.epic(meta.tags.includes('API') ? 'API' : 'Web');
+  await allure.epic(['API', 'E2E', 'Android'].find((tag) => meta.tags.includes(tag)) ?? 'Web');
   await allure.feature(feature);
   // TC ID đứng đầu tên để report xếp theo mã.
   await allure.displayName(`${meta.tcId} · ${meta.title}`);
