@@ -54,6 +54,7 @@ test.describe('BOOK · Android · Danh sách và chi tiết', () => {
       return created;
     });
 
+    let cardWidth = 0;
     await test.step('Act: Tìm SM-A rồi đóng khu lọc', async () => {
       await bookList.openFilter();
       await bookList.search(book.name);
@@ -65,14 +66,14 @@ test.describe('BOOK · Android · Danh sách và chi tiết', () => {
       await bookList.scrollTo(bookList.editButton(book.slug), 'thẻ SM-A');
       await expectShown(bookList.editButton(book.slug), 'Nút bút');
       await expectShown(bookList.cardImage(book.id), 'Vùng ảnh bìa');
+      cardWidth = (await bookList.cardImage(book.id).getSize()).width;
       await bookList.scrollTo(bookList.card(book.id), 'tên sách trên thẻ');
       expect(await bookList.card(book.id).getAttribute('content-desc'), 'Tên trên thẻ').toBe(book.name);
-      await bookList.scrollTo(bookList.byText('50.000 ₫'), 'giá trên thẻ');
+      await bookList.scrollTo(bookList.byTextContains('50.000'), 'giá trên thẻ');
     });
 
     await test.step('Assert: Thẻ 1 cột và có dòng ngày tạo', async () => {
       const screenWidth = (await driver.getWindowSize()).width;
-      const cardWidth = (await bookList.cardImage(book.id).getSize()).width;
       markAppChanged(cardWidth < screenWidth * 0.55);
       expect(cardWidth, 'Thẻ chiếm hết bề ngang').toBeGreaterThan(screenWidth * 0.7);
       await expectShown(driver.$(CARD_DATE), 'Dòng ngày tạo');
@@ -115,7 +116,7 @@ test.describe('BOOK · Android · Danh sách và chi tiết', () => {
       await expectShown(bookDetail.byTextContains(book.name), 'Tên sách');
       await expectShown(bookDetail.newLabel, 'Nhãn NEW');
       await expectShown(bookDetail.byText('Technology'), 'Tên danh mục');
-      await bookDetail.scrollTo(bookDetail.byText('50.000 ₫'), 'giá bán');
+      await bookDetail.scrollTo(bookDetail.byTextContains('50.000'), 'giá bán');
     });
 
     await test.step('Assert: Khối tác giả đúng tên và email', async () => {

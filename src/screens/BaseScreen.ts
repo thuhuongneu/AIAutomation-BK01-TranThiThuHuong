@@ -31,14 +31,19 @@ export abstract class BaseScreen {
   /** Vuốt trong vùng nội dung (chừa header và thanh điều hướng đáy). */
   async swipeContent(direction: 'up' | 'down', percent = 0.6): Promise<void> {
     const { width, height } = await this.driver.getWindowSize();
-    await this.driver.execute('mobile: scrollGesture', {
-      left: Math.round(width * 0.05),
-      top: Math.round(height * 0.25),
-      width: Math.round(width * 0.9),
-      height: Math.round(height * 0.55),
-      direction,
-      percent,
-    });
+    // Vuốt bằng W3C actions: `mobile: scrollGesture` hay làm sập UiAutomator2 trên Android API 37.
+    const x = Math.round(width / 2);
+    const middle = Math.round(height * 0.52);
+    const half = Math.round((height * 0.55 * percent) / 2);
+    const [from, to] = direction === 'down' ? [middle + half, middle - half] : [middle - half, middle + half];
+    await this.driver
+      .action('pointer', { parameters: { pointerType: 'touch' } })
+      .move({ x, y: from })
+      .down()
+      .move({ x, y: to, duration: 700 })
+      .pause(250)
+      .up()
+      .perform();
   }
 
   /** Cuộn từng đoạn tới khi phần tử hiện ra. `down` = xem nội dung phía dưới. */

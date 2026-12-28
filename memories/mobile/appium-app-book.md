@@ -54,3 +54,10 @@
 - 162 không còn thấy giá âm (có thể lỗi đã sửa) — chưa xác nhận riêng.
 - Chạy lại 25-12 tối (khung 20 phút): thêm **179 PASS** → tổng 6 PASS. 137 fail do UiAutomator2 crash lúc cuộn; 181 `0 books`; 167 quá 5 phút (3 biến thể) → bỏ; E2E chưa chạy tới (đã đổi sang đăng nhập app trước khi xem sách).
 - 25-12 19:08: **E2E PASS** (2,7 phút). Android 6/8 PASS (136, 138, 161, 162, 179, 182). TC 137 lại crash UiAutomator2 khi cuộn; còn thiếu 2 TC.
+
+## 28-12-2026 — Ngày 7 đủ chỉ tiêu
+
+- Android **8/8 PASS**: 136, 137, 181 (known issue giao diện đổi), 138, 161, 162, 179, 182; E2E PASS (25-12). Mỗi TC mới đạt 1 lần (user đồng ý).
+- 144, 146, 167, 170, 173, 188 vẫn trong repo, chưa ổn định.
+- "UiAutomator2 crash" thực ra là test hết giờ rồi đóng phiên. `0 books` toàn app = emulator mất mạng → tắt hẳn, cold boot (`adb reboot` không đủ).
+- Giá tiền có khoảng trắng không ngắt trước `₫` → tìm bằng `textContains`.

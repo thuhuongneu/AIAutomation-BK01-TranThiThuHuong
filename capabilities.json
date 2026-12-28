@@ -4,5 +4,6 @@
   "appium:newCommandTimeout": 240,
   "appium:autoGrantPermissions": true,
   "appium:noReset": false,
-  "appium:systemPort": 8200
+  "appium:systemPort": 8200,
+  "appium:settings[waitForIdleTimeout]": 500
 }
