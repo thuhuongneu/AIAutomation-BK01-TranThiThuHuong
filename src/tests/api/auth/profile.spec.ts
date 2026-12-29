@@ -93,10 +93,10 @@ test.describe('AUTH · API · Thông tin người dùng', () => {
       const response = await test.step('Act: GET /api/me', () => bookApi.me(variant.token(userA.token)));
 
       await test.step('Assert: 401 Unauthorized, không trả dữ liệu', async () => {
+        expect(await response.json(), 'Không trả dữ liệu người dùng').not.toHaveProperty('email');
         await markApiChanged(response, 'badToken');
-        const body = await expectResponse<Record<string, unknown>>(bookApi.recorder, response, 401);
+        const body = await expectResponse<{ msg: string }>(bookApi.recorder, response, 401);
         expect(body.msg).toBe('Unauthorized');
-        expect(body).not.toHaveProperty('email');
       });
     });
   }

@@ -62,11 +62,15 @@ export const test = base.extend<MobileFixtures>({
     } finally {
       const failed = testInfo.status !== testInfo.expectedStatus;
       const name = failed ? 'trang_thai_khi_that_bai' : 'trang_thai_cuoi_cua_test';
-      await testInfo.attach(name, {
-        body: Buffer.from(await driver.takeScreenshot(), 'base64'),
-        contentType: 'image/png',
-      });
-      await driver.deleteSession();
+      // Chụp ảnh lỗi (UiAutomator2 sập) vẫn phải đóng phiên.
+      try {
+        await testInfo.attach(name, {
+          body: Buffer.from(await driver.takeScreenshot(), 'base64'),
+          contentType: 'image/png',
+        });
+      } finally {
+        await driver.deleteSession();
+      }
     }
   },
 

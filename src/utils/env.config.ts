@@ -37,4 +37,5 @@ export const env = {
   androidAppPackage: optional('ANDROID_APP_PACKAGE', 'com.anhtester.book'),
   userA: (): Credentials => ({ email: required('USER_A_EMAIL'), password: required('USER_A_PASSWORD') }),
   userB: (): Credentials => ({ email: required('USER_B_EMAIL'), password: required('USER_B_PASSWORD') }),
+  lockedUser: (): Credentials => ({ email: required('LOCKED_USER_EMAIL'), password: required('LOCKED_USER_PASSWORD') }),
 };

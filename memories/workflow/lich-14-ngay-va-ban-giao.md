@@ -37,7 +37,9 @@ Hết N2: framework chạy 1 lệnh · hết N7: đủ API 25 + Web 15 + Android
 | 2 | ✅ Chặng 2 chọn case + chặng 3 framework (đã bổ sung theo mục G/H, `npm test` xanh 2 lần) — commit `chặng 2: chọn case` · `chặng 3: framework`, chưa push |
 | 3–4 | 🔄 API 43 TC đã viết (23-12-2026): 34 đạt, 1 known bug (TC_080), 8 TC lệch do API đổi đã đánh known issue (người dùng chốt), đã commit, chưa push |
 | 5 | ✅ Web 30 TC (24-12-2026): 18 đạt, 1 known bug (TC_131), 11 lệch đánh known issue theo quy ước đã chốt ở API, commit theo part, chưa push |
-| 6–14 | ⏳ Chưa làm |
+| 7 | ✅ Android 8/8 + E2E đạt (mỗi test 1 lần) — commit `chặng 4: script android + e2e`, đã push |
+| 8 | ✅ Chặng 5 (29-12-2026): đã sửa V1–V12, đã commit (`automation_code_review_20261229.md` mục 7). Chưa chạy lại TC 144/146/167/188/E2E; `TC_115` chưa ổn định do lỗi trang Book |
+| 9–14 | ⏳ Chưa làm |
 
 ## Việc phải tự người dùng làm (agent không làm thay)
 

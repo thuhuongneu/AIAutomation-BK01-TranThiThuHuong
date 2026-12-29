@@ -35,6 +35,9 @@
 | Môi trường | 24-12-2026: Web headed 5 luồng làm Chrome crash (`0xC000012D`), máy đơ | Thiếu bộ nhớ | Người dùng yêu cầu **headless mặc định**; xem thì `--headed --workers=1` |
 | Script | Toast sonner không có `data-type` | — | Phân biệt thành công / lỗi bằng màu icon (`src/utils/web-assertions.ts`) |
 | Script | Bấm avatar không mở menu | Header đang ở trạng thái khách | Lọc nút có chữ cái (`DashboardPage.openAccountMenu`) |
-| Ứng dụng | Bấm Logout khi trang còn tải thì `DELETE /api/logout` bị huỷ | — | Chờ `networkidle` trước khi Logout (`TC_115`) |
+| Ứng dụng | Bấm Logout khi trang còn tải thì `DELETE /api/logout` bị huỷ | — | Chờ dòng `Showing 1–… of … books` trước khi Logout (`TC_115`), không dùng `networkidle` |
 | Ứng dụng | Sau đăng xuất từ My Profile, Sign in lúc có lúc không kèm `?redirect=` | — | Mở lại `/sign-in` trước khi đăng nhập |
-| Ứng dụng | 24-12-2026: `/api/user` chỉ sửa / xoá được chính mình; tài khoản tạo ở trạng thái khoá **không xoá được** | Đổi quyền API | Không tạo tài khoản khoá mới; dùng lại `test-data/auth/locked-account.json` |
+| Ứng dụng | 24-12-2026: `/api/user` chỉ sửa / xoá được chính mình; tài khoản tạo ở trạng thái khoá **không xoá được** | Đổi quyền API | Không tạo tài khoản khoá mới; dùng lại tài khoản khoá ở `.env` (`LOCKED_USER_*`) |
+| Ứng dụng | 29-12-2026: trang Book gọi lại `GET /api/book` vô hạn (400), `TC_115` lúc đạt lúc đỏ | Truy vấn theo danh mục bị API từ chối | Chưa xử lý; chặn `/api/category-book` thì hết lặp |
+| Script | Test `test.fail` che mất lỗi dọn tài khoản ở teardown | Lỗi teardown bị tính là fail dự kiến | Kiểm `reports/logs/accounts.log` sau mỗi lượt |
+| Quy trình | Sau khi sửa code, người dùng chỉ muốn chạy lại case bị ảnh hưởng, không chạy full Android (15 case mất 25–45 phút) | — | Chạy `-g "TC_…"`; lượt bị cắt ngang để sót sách test, phải dọn theo `DATA_PREFIX` |

@@ -6,12 +6,14 @@ export class SignInPage extends BasePage {
   readonly emailInput: Locator;
   readonly passwordInput: Locator;
   readonly loginButton: Locator;
+  readonly invalidPasswordText: Locator;
 
   constructor(page: Page) {
     super(page);
     this.emailInput = page.getByRole('textbox', { name: 'Email address' });
     this.passwordInput = page.getByRole('textbox', { name: 'Password', exact: true });
     this.loginButton = page.getByRole('button', { name: 'Login account' });
+    this.invalidPasswordText = page.getByText('Invalid password, please try again.');
   }
 
   async fill(email: string, password: string): Promise<void> {

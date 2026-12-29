@@ -45,7 +45,7 @@ Hai lượt headless liên tiếp: 11/11 chạy đúng dự kiến. Theo TC: **4
 
 Spec online 24-12-2026: tài khoản chỉ sửa / xoá được **chính nó** (`403` với người khác), không tự khoá được. Tài khoản tạo ra ở trạng thái khoá **không ai xoá được**.
 
-- `BK_AUTH_TC_134` dùng lại **một** tài khoản khoá có sẵn (`test-data/auth/locked-account.json`), không tạo mới mỗi lượt.
+- `BK_AUTH_TC_134` dùng lại **một** tài khoản khoá có sẵn (`LOCKED_USER_EMAIL` / `LOCKED_USER_PASSWORD` trong `.env`), không tạo mới mỗi lượt.
 - Tài khoản đó do lần khảo sát 24-12-2026 tạo ra và là bản ghi test còn sót trên server.
 
 ## 3. Quan sát khác

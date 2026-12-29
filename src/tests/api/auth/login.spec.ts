@@ -71,31 +71,33 @@ test.describe('AUTH · API · Đăng nhập', () => {
     });
   }
 
-  test('BK_AUTH_TC_074 — email chưa đăng ký hoặc đã xoá bị từ chối', { tag: ['@API', '@Regression'] }, async ({
-    bookApi,
-    createAccount,
-  }) => {
-    await describeAuthApi('BK_AUTH_TC_074', 'Email chưa đăng ký hoặc tài khoản đã xoá bị từ chối', 'critical');
-    const userC = await test.step('Arrange: Tạo userC rồi xoá bằng token của chính nó', async () => {
-      const account = await createAccount('tc074c', PASSWORD);
-      expect((await bookApi.deleteUser(account.token, account.id)).status()).toBe(200);
-      bookApi.recorder.markDeleted(account.email);
-      return account;
-    });
+  for (const { variant, label, deleted } of [
+    { variant: 'a', label: 'chưa từng đăng ký', deleted: false },
+    { variant: 'b', label: 'tài khoản vừa xoá', deleted: true },
+  ]) {
+    test(`BK_AUTH_TC_074 (${variant}) — email ${label} bị từ chối`, { tag: ['@API', '@Regression'] }, async ({
+      bookApi,
+      createAccount,
+    }) => {
+      await describeAuthApi('BK_AUTH_TC_074', `Email chưa đăng ký hoặc tài khoản đã xoá bị từ chối — ${label}`, 'critical');
+      const email = await test.step('Arrange: Chuẩn bị email không còn tài khoản', async () => {
+        if (!deleted) {
+          return TestDataGenerator.email('tc074none');
+        }
+        const userC = await createAccount('tc074c', PASSWORD);
+        expect((await bookApi.deleteUser(userC.token, userC.id)).status()).toBe(200);
+        bookApi.recorder.markDeleted(userC.email);
+        return userC.email;
+      });
+      const response = await test.step('Act: Đăng nhập', () => bookApi.login({ email, password: PASSWORD }));
 
-    const emails = [
-      { label: 'a · chưa từng đăng ký', email: TestDataGenerator.email('tc074none') },
-      { label: 'b · vừa xoá', email: userC.email },
-    ];
-    for (const { label, email } of emails) {
-      await test.step(`Act + Assert: biến thể ${label} → 404`, async () => {
-        const response = await bookApi.login({ email, password: PASSWORD });
+      await test.step('Assert: 404 User not found, không set cookie', async () => {
         expect(response.headers()['set-cookie']).toBeUndefined();
         await markApiChanged(response, 'badCredentials');
         expect(await expectResponse(bookApi.recorder, response, 404)).toEqual(USER_NOT_FOUND_BODY);
       });
-    }
-  });
+    });
+  }
 
   test.describe('không thử lại', () => {
     // Mỗi lần chạy TC_075 có thể là một lần đăng nhập sai vào tài khoản không do suite sở hữu.
@@ -191,9 +193,9 @@ test.describe('AUTH · API · Đăng nhập', () => {
         bookApi.login({ email: userA.email, password: repeatA ? 'A'.repeat(repeatA) : password }));
 
       await test.step('Assert: không 200, không token, 400 hoặc 422', async () => {
+        expect(await response.text(), 'Không trả token hay stack trace').not.toMatch(/accessToken| at .+:\d+/);
         await markApiChanged(response, 'badCredentials');
         expect([400, 422]).toContain(response.status());
-        expect(await response.text()).not.toMatch(/accessToken| at .+:\d+/);
         const body = (await response.json()) as ErrorBody;
         expect(body.msg).toBe(response.status() === 400 ? 'Invalid password.' : 'Invalid data.');
       });

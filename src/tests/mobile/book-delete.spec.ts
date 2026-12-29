@@ -16,9 +16,7 @@ test.describe('BOOK · Android · Xoá sách', () => {
     await describeBookMobile('BK_BOOK_TC_146', 'Bấm Cancel trong hộp Confirm delete thì sách không bị xoá', 'critical');
     const book = await test.step('Arrange: Tạo SM-A qua API, mở form Modify', async () => {
       const created = await createBook('tc146');
-      await bookList.openFilter();
-      await bookList.search(created.name);
-      await bookList.waitForResult(/of 1 books/);
+      await bookList.findByName(created.name);
       await bookList.scrollTo(bookList.editButton(created.slug), 'nút bút');
       await bookList.tap(bookList.editButton(created.slug), 'nút bút');
       return created;
@@ -38,9 +36,7 @@ test.describe('BOOK · Android · Xoá sách', () => {
       await bookForm.dialogTitle.waitForExist({ reverse: true, timeout: 15_000 });
       await expectShown(bookForm.deleteButton, 'Vẫn ở form Modify book');
       await bookList.open();
-      await bookList.openFilter();
-      await bookList.search(book.name);
-      await bookList.waitForResult(/of 1 books/);
+      await bookList.findByName(book.name);
       await bookList.scrollTo(bookList.card(book.id), 'thẻ SM-A');
     });
   });
@@ -62,9 +58,7 @@ test.describe('BOOK · Android · Xoá sách', () => {
     });
 
     await test.step('Act: Mở form SM-C, Delete rồi xác nhận', async () => {
-      await bookList.openFilter();
-      await bookList.search(book.name);
-      await bookList.waitForResult(/of 1 books/);
+      await bookList.findByName(book.name);
       await bookList.scrollTo(bookList.editButton(book.slug), 'nút bút');
       await bookList.tap(bookList.editButton(book.slug), 'nút bút');
       await bookForm.waitUntilDisplayed(bookForm.nameInput, 'ô Book name');

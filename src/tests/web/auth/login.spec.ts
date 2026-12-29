@@ -1,5 +1,5 @@
-import lockedAccount from '../../../../test-data/auth/locked-account.json';
 import { test, expect } from '../../../fixtures/web.fixture';
+import { env } from '../../../utils/env.config';
 import { describeAuthWeb } from '../../../utils/auth-web.meta';
 import { TestDataGenerator } from '../../../utils/TestDataGenerator';
 import { markUiChanged } from '../../../utils/ui-changes';
@@ -69,7 +69,9 @@ test.describe('AUTH · Web · Đăng nhập', () => {
     await test.step('Arrange: Đăng nhập TK-W, mở trang Book', async () => {
       await signedIn('tc115', PASSWORD);
       // Chờ trang tải xong: Logout khi trang còn đang tải thì request DELETE /api/logout có thể bị huỷ.
-      await page.goto('/book-management', { waitUntil: 'networkidle' });
+      // Chờ danh sách sách hiện ra, không dùng networkidle vì trang Book có lúc gọi lại API không ngừng.
+      await page.goto('/book-management');
+      await expect(dashboardPage.loadedBookList, 'Danh sách sách đã tải').toBeVisible({ timeout: 20_000 });
     });
 
     const logoutResponse = await test.step('Act: Avatar → Logout', async () => {
@@ -139,7 +141,7 @@ test.describe('AUTH · Web · Đăng nhập', () => {
       await test.step('Assert: Toast lỗi, vẫn ở Sign in, không có lỗi dưới ô', async () => {
         await expect(signInPage.anyToast.first()).toBeVisible();
         await expect(page).toHaveURL('/sign-in');
-        await expect(page.getByText('Invalid password, please try again.')).toHaveCount(0);
+        await expect(signInPage.invalidPasswordText).toHaveCount(0);
         markUiChanged((await signInPage.toast(BAD_CREDENTIALS).count()) > 0);
         await expectToast(signInPage, 'Invalid password.', 'error');
       });
@@ -164,6 +166,7 @@ test.describe('AUTH · Web · Đăng nhập', () => {
   test('BK_AUTH_TC_130 — khách mở thẳng URL cần đăng nhập bị đưa về Sign in', { tag: ['@Web', '@Smoke', '@Security'] }, async ({
     page,
     signInPage,
+    dashboardPage,
   }) => {
     await describeAuthWeb('BK_AUTH_TC_130', 'Khách mở thẳng URL trang cần đăng nhập bị đưa về Sign in', 'blocker');
     await test.step('Act: Khách mở URL tạo sách', () => page.goto(PROTECTED_PATH));
@@ -172,7 +175,7 @@ test.describe('AUTH · Web · Đăng nhập', () => {
       await expectToast(signInPage, 'Please login first', 'error');
       await expect(page).toHaveURL(/\/sign-in\?redirect=/);
       expect(decodeURIComponent(new URL(page.url()).search)).toBe('?redirect=/book-management/handle');
-      await expect(page.getByRole('heading', { name: 'Create a new book' })).toHaveCount(0);
+      await expect(dashboardPage.createBookHeading).toHaveCount(0);
     });
   });
 
@@ -180,6 +183,7 @@ test.describe('AUTH · Web · Đăng nhập', () => {
     page,
     createAccount,
     signInPage,
+    dashboardPage,
   }) => {
     await describeAuthWeb('BK_AUTH_TC_131', 'Đăng nhập từ Sign in có redirect quay về đúng URL gốc, giữ cả query', 'normal');
     const account = await test.step('Arrange: Tạo TK-W, khách mở URL tạo sách', async () => {
@@ -192,7 +196,7 @@ test.describe('AUTH · Web · Đăng nhập', () => {
     await test.step('Act: Đăng nhập', () => signInPage.login(account.email, account.password));
 
     await test.step('Assert: Trang Create a new book, đúng URL gốc', async () => {
-      await expect(page.getByRole('heading', { name: 'Create a new book' })).toBeVisible();
+      await expect(dashboardPage.createBookHeading).toBeVisible();
       test.fail(true, 'Lỗi đã biết AMB-BK-AUTH-25: redirect mất query');
       await expect(page).toHaveURL(PROTECTED_PATH);
     });
@@ -206,7 +210,7 @@ test.describe('AUTH · Web · Đăng nhập', () => {
     await test.step('Arrange: Mở Sign in', () => signInPage.navigate());
 
     await test.step('Act: Đăng nhập tài khoản bị khoá bằng mật khẩu đúng', () =>
-      signInPage.login(lockedAccount.email, lockedAccount.password));
+      signInPage.login(env.lockedUser().email, env.lockedUser().password));
 
     await test.step('Assert: Toast bị khoá, vẫn ở Sign in', async () => {
       await expectToast(signInPage, 'User account is disabled.', 'error');
@@ -243,8 +247,8 @@ test.describe('AUTH · Web · Đăng nhập', () => {
       await expect(page).toHaveURL(/\/sign-in/);
       expect(await tokenCookies(), 'cookie accessToken').toBe(0);
       await page.goto('/user-management');
-      await expect(page.getByRole('heading', { name: 'User Management' })).toBeVisible();
-      await expect(page.getByRole('button', { name: 'New user' })).toHaveCount(0);
+      await expect(dashboardPage.userManagementHeading).toBeVisible();
+      await expect(dashboardPage.newUserButton).toHaveCount(0);
       await expect(dashboardPage.accountButton).toHaveText('');
       const keys = await storageKeys();
       markUiChanged(keys.join('|') === CART_KEY);

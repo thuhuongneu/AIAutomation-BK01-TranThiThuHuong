@@ -6,6 +6,10 @@ export type SortOption = 'Feature' | 'Newest' | 'Price: Low to High' | 'Price: H
 const RESULTS_TIMEOUT_MS = 30_000;
 const ADD_TO_CART = 'book-card-add-to-cart-';
 const PRICE = /^-?[\d.]+\s₫$/;
+// Ô trong khu lọc không có hint/nhãn, id do React sinh (`_r_20_`) → neo theo nút Sort By có id cố định:
+// khối liền sau là ô tìm, khối kế tiếp là hai ô Price from / to.
+const SEARCH_INPUT = '//*[@resource-id="book-sort"]/following-sibling::*[1]//android.widget.EditText';
+const PRICE_ROW = '//*[@resource-id="book-sort"]/following-sibling::*[2]';
 
 export class BookListScreen extends AppScreen {
   get filterToggle() {
@@ -56,21 +60,25 @@ export class BookListScreen extends AppScreen {
     return this.byResourceIdPattern('book-tab-(?!all$).*');
   }
 
-  // Ô trong khu lọc có id sinh ngẫu nhiên → định vị theo thứ tự từ cuối.
   get searchInput() {
-    return this.driver.$('(//android.widget.EditText)[last()-2]');
+    return this.driver.$(SEARCH_INPUT);
   }
 
   get clearSearchButton() {
-    return this.driver.$('(//android.widget.EditText)[last()-2]/following-sibling::android.widget.Button[1]');
+    return this.driver.$(`${SEARCH_INPUT}/following-sibling::android.widget.Button[1]`);
   }
 
   get priceFromInput() {
-    return this.driver.$('(//android.widget.EditText)[last()-1]');
+    return this.driver.$(`(${PRICE_ROW}//android.widget.EditText)[1]`);
   }
 
   get priceToInput() {
-    return this.driver.$('(//android.widget.EditText)[last()]');
+    return this.driver.$(`(${PRICE_ROW}//android.widget.EditText)[2]`);
+  }
+
+  /** Dòng ngày tạo "dd ThMM yyyy" trên thẻ sách theo Expected. */
+  get cardDate() {
+    return this.driver.$('android=new UiSelector().textMatches("\\\\d{2} Th\\\\d{2} \\\\d{4}")');
   }
 
   card(id: string) {
@@ -172,6 +180,13 @@ export class BookListScreen extends AppScreen {
   async search(keyword: string): Promise<void> {
     await this.type(this.searchInput, keyword, 'từ khoá tìm sách');
     await this.hideKeyboard();
+  }
+
+  /** Mở khu lọc, tìm theo tên và chờ danh sách còn đúng 1 cuốn. */
+  async findByName(name: string): Promise<void> {
+    await this.openFilter();
+    await this.search(name);
+    await this.waitForResult(/of 1 books/);
   }
 
   async clearSearch(): Promise<void> {

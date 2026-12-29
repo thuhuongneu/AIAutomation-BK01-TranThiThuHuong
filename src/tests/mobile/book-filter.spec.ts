@@ -79,6 +79,7 @@ test.describe('BOOK · Android · Sắp xếp, tìm, lọc', () => {
       expect(await bookList.priceFromInput.getText(), 'Ô Price from').toBe('10000');
       await bookList.waitForBooks();
       const prices = await bookList.firstSalePrices(CARD_COUNT);
+      expect(prices.length, 'Phải đọc được giá trên thẻ').toBeGreaterThan(0);
       expect(Math.min(...prices), 'Giá nhỏ nhất').toBeGreaterThanOrEqual(10_000);
     });
   });
@@ -98,6 +99,7 @@ test.describe('BOOK · Android · Sắp xếp, tìm, lọc', () => {
 
     await test.step('Assert: 10 giá đầu nằm trong khoảng', async () => {
       const prices = await bookList.firstSalePrices(CARD_COUNT);
+      expect(prices.length, 'Phải đọc được giá trên thẻ').toBeGreaterThan(0);
       markKnownBug(Math.min(...prices) < 10_000, `AMB-BK-BOOK-02 — ${SUMMARY}`);
       expect(Math.min(...prices), 'Cận dưới').toBeGreaterThanOrEqual(10_000);
       expect(Math.max(...prices), 'Cận trên').toBeLessThanOrEqual(100_000);
@@ -126,8 +128,8 @@ test.describe('BOOK · Android · Mất mạng', () => {
         await expectShown(bookList.filterToggle, 'Nút Filter');
         await expectShown(bookList.sortButton, 'Nút Sort By');
         await expectShown(bookList.categorySettingButton, 'Nút quản lý danh mục');
-        expect(await bookList.anyCategoryTab.isExisting(), 'Không còn tab danh mục').toBe(false);
         await bookList.scrollTo(bookList.noData, 'No Data');
+        expect(await bookList.anyCategoryTab.isExisting(), 'Không còn tab danh mục').toBe(false);
       });
     } finally {
       await setNetwork(true);

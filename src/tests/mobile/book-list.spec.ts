@@ -3,8 +3,6 @@ import { AppScreen } from '../../screens/AppScreen';
 import { describeBookMobile, markAppChanged } from '../../utils/book-mobile.meta';
 import { expectAbsent, expectShown } from '../../utils/mobile-assertions';
 
-/** Dòng ngày tạo "dd ThMM yyyy" trên thẻ sách theo Expected. */
-const CARD_DATE = 'android=new UiSelector().textMatches("\\\\d{2} Th\\\\d{2} \\\\d{4}")';
 
 test.describe('BOOK · Android · Danh sách và chi tiết', () => {
   test('BK_BOOK_TC_136 — tab Book hiển thị đủ thành phần khi đã đăng nhập', { tag: ['@Android', '@Smoke'] }, async ({
@@ -56,9 +54,7 @@ test.describe('BOOK · Android · Danh sách và chi tiết', () => {
 
     let cardWidth = 0;
     await test.step('Act: Tìm SM-A rồi đóng khu lọc', async () => {
-      await bookList.openFilter();
-      await bookList.search(book.name);
-      await bookList.waitForResult(/of 1 books/);
+      await bookList.findByName(book.name);
       await bookList.tap(bookList.filterToggle, 'nút Filter (đóng khu lọc)');
     });
 
@@ -76,7 +72,7 @@ test.describe('BOOK · Android · Danh sách và chi tiết', () => {
       const screenWidth = (await driver.getWindowSize()).width;
       markAppChanged(cardWidth < screenWidth * 0.55);
       expect(cardWidth, 'Thẻ chiếm hết bề ngang').toBeGreaterThan(screenWidth * 0.7);
-      await expectShown(driver.$(CARD_DATE), 'Dòng ngày tạo');
+      await expectShown(bookList.cardDate, 'Dòng ngày tạo');
     });
   });
 
@@ -101,9 +97,7 @@ test.describe('BOOK · Android · Danh sách và chi tiết', () => {
     const book = await test.step('Arrange: Tạo SM-A qua API, tìm trên app', async () => {
       const created = await createBook('tc144');
       await bookList.open();
-      await bookList.openFilter();
-      await bookList.search(created.name);
-      await bookList.waitForResult(/of 1 books/);
+      await bookList.findByName(created.name);
       return created;
     });
 
@@ -151,7 +145,7 @@ test.describe('BOOK · Android · Khách chưa đăng nhập', () => {
     });
 
     await test.step('Assert: Thẻ có dòng ngày tạo', async () => {
-      const hasDate = await driver.$(CARD_DATE).isExisting();
+      const hasDate = await bookList.cardDate.isExisting();
       markAppChanged(!hasDate);
       expect(hasDate, 'Dòng ngày dd ThMM yyyy trên thẻ').toBe(true);
     });

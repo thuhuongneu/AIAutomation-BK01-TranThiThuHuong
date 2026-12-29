@@ -11,6 +11,10 @@ export class DashboardPage extends BasePage {
   readonly welcomeHeading: Locator;
   readonly welcomeDescription: Locator;
   readonly guestCard: Locator;
+  readonly loadedBookList: Locator;
+  readonly createBookHeading: Locator;
+  readonly userManagementHeading: Locator;
+  readonly newUserButton: Locator;
 
   constructor(page: Page) {
     super(page);
@@ -21,6 +25,10 @@ export class DashboardPage extends BasePage {
     this.welcomeHeading = page.getByRole('heading', { name: /^Welcome / });
     this.welcomeDescription = this.welcomeHeading.locator('xpath=following::p[1]');
     this.guestCard = page.getByText('Book management sign in');
+    this.loadedBookList = page.getByText(/Showing [1-9]/);
+    this.createBookHeading = page.getByRole('heading', { name: 'Create a new book' });
+    this.userManagementHeading = page.getByRole('heading', { name: 'User Management' });
+    this.newUserButton = page.getByRole('button', { name: 'New user' });
   }
 
   /** Chỉ bấm khi avatar đã có chữ cái đầu: lúc header còn ở trạng thái khách, nút không mở menu tài khoản. */

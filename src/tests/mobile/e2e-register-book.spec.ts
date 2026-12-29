@@ -36,9 +36,7 @@ test.describe('E2E · API → Web → Android', () => {
     await test.step('Assert: App Android đăng nhập cùng tài khoản thấy đúng sách', async () => {
       await new SignInScreen(driver).login(account.email, account.password);
       await bookList.open();
-      await bookList.openFilter();
-      await bookList.search(book.name);
-      await bookList.waitForResult(/of 1 books/);
+      await bookList.findByName(book.name);
       await bookList.scrollTo(bookList.card(book.id), 'thẻ sách vừa tạo');
       await expectShown(bookList.card(book.id), 'Sách trên app');
       expect(await bookList.card(book.id).getAttribute('content-desc')).toBe(book.name);

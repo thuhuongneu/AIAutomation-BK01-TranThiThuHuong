@@ -18,7 +18,6 @@ export interface TestMeta {
 
 /** Nhóm chức năng trong report theo tên file spec; số đầu giữ thứ tự luồng người dùng. */
 const FEATURES: [prefix: string, feature: string][] = [
-  ['home', '0. Kiểm tra khung chạy'],
   ['register', '1. Đăng ký'],
   ['login', '2. Đăng nhập · Đăng xuất'],
   ['session', '3. Phiên làm việc (token, đăng xuất)'],

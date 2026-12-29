@@ -60,19 +60,8 @@ export abstract class BaseScreen {
     return target;
   }
 
-  protected byAccessibilityId(id: string): MobileElement {
-    return this.driver.$(`~${id}`);
-  }
-
   byText(text: string): MobileElement {
     return this.driver.$(`android=new UiSelector().text("${text}")`);
-  }
-
-  /** Cuộn danh sách tới phần tử có đúng text rồi trả về phần tử đó (thay cho navigate trên web). */
-  protected scrollToText(text: string): MobileElement {
-    return this.driver.$(
-      `android=new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().text("${text}"))`,
-    );
   }
 
   async tap(target: MobileElement, description: string): Promise<void> {
