@@ -61,6 +61,12 @@ Tải report của một lượt chạy cụ thể: trang run → **Artifacts** 
 
 > Repo public nên artifact ai đăng nhập GitHub cũng tải được: `scripts/redact-reports.mjs` che email/mật khẩu/JWT trước khi sinh report, CI tắt trace và **không** upload `reports/html`, `reports/test-artifacts`.
 
+## Report Android (chạy local trên emulator)
+
+Lần chạy 30-12-2026: **8 TC Android + 1 E2E đạt**. `BK_BOOK_TC_161` và `BK_BOOK_TC_162` fail 2 lần, đạt ở lần chạy thứ 3 trong ngày. Report được sinh lại từ kết quả của lần chạy đó (mã commit trên ảnh là lúc sinh report).
+
+![Allure report Android: 9/9 test đạt](docs/executions/_book-api/android_report_20261230.png)
+
 ## Cấu trúc
 
 ```text
@@ -98,7 +104,7 @@ memories/          bộ nhớ dự án (xem memories/MEMORY.md)
 | 7 | 4 script Android + E2E | ✅ Android 8/8 đạt (TC 136, 137, 181 là known issue do giao diện đổi) · E2E đạt; mỗi test mới đạt 1 lần; 6 TC đã viết còn chưa ổn định: 144, 146, 167, 170, 173, 188 ([ghi nhận](docs/testcases/_book-api/book/review/execution_notes_mobile_20261225.md)) |
 | 8 | 5 review code | ✅ đã sửa theo [báo cáo](docs/testcases/_book-api/auth/review/automation_code_review_20261229.md): API 73/73 đạt 2 lượt · Web 37/38 rồi 38/38 (`TC_115` chưa ổn định do lỗi trang Book); Android chạy lại 5 case đã sửa: 5/5 đạt 1 lượt |
 | 9 | 6 chạy & xử lý đỏ | ✅ API 73/73 · Web 38/38 đạt 2 lượt liên tiếp; Android 8/8 + E2E đạt ([ghi nhận](docs/testcases/_book-api/auth/review/execution_notes_day9_20261230.md)) |
-| 10–11 | 8 report + CI | ✅ CI xanh trên `main`: API 73/73 · Web 38/38 ([lượt chạy](https://github.com/thuhuongneu/AIAutomation-BK01-TranThiThuHuong/actions/runs/52713344776), có artifact `allure-report`) |
+| 10–11 | 8 report + CI | ✅ CI xanh trên `main`: API 73/73 · Web 38/38 ([lượt chạy](https://github.com/thuhuongneu/AIAutomation-BK01-TranThiThuHuong/actions/runs/52713344776), có artifact `allure-report`) · report Android đính ở mục *Report Android* |
 | 12–14 | bảo trì · truy vết · README | ⏳ |
 
 ## AI sinh gì – mình đã kiểm/sửa gì

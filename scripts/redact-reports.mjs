@@ -6,7 +6,8 @@ import * as dotenv from 'dotenv';
 // Playwright ghi giá trị của fill() vào tên step và error-context, nên phải che sau khi chạy.
 dotenv.config({ quiet: true });
 
-const RESULTS_DIR = path.resolve('reports', 'allure-results');
+// Mặc định reports/allure-results; truyền đường dẫn khác khi dựng report riêng (VD Android).
+const RESULTS_DIR = path.resolve(process.argv[2] ?? path.join('reports', 'allure-results'));
 const SECRET_NAMES = [
   'USER_A_EMAIL',
   'USER_A_PASSWORD',
