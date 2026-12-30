@@ -1,10 +1,11 @@
 # CI — GitHub Actions
 
-> Cập nhật: 30-12-2026 · Trạng thái: `.github/workflows/playwright.yml` đã viết, chạy thử tại máy (`CI=true`) xanh; **chưa chạy trên GitHub**. 15 điểm cùng với report.
+> Cập nhật: 30-12-2026 · Trạng thái: `.github/workflows/playwright.yml` đã viết, **CI xanh 30-12-2026** (API 73/73 · Web 38/38): https://github.com/thuhuongneu/AIAutomation-BK01-TranThiThuHuong/actions/runs/52713344776 (link nộp kèm). Đủ 6 secrets. Lượt đầu đỏ vì chạy trước khi nạp secrets.
 
 ## Quyết định đã chốt
 
 - Upload **chỉ** `reports/allure-report` (1 file HTML khi `CI`), sau `scripts/redact-reports.mjs`; trace tắt trên CI. **Vì sao:** repo public, Playwright ghi giá trị `fill()` (mật khẩu) vào tên step, `error-context.md`, HTML report; trace zip không che được.
+- Report sống trên GitHub Pages: https://thuhuongneu.github.io/AIAutomation-BK01-TranThiThuHuong/ (job `deploy-report`, Pages build type = workflow). Công khai, không cần đăng nhập.
 - `concurrency` không huỷ lượt đang chạy (để còn dọn dữ liệu); PR từ fork bị bỏ qua vì không có secrets.
 
 ## Yêu cầu của đề

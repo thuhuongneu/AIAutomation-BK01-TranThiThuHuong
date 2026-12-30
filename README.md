@@ -55,7 +55,9 @@ Workflow `.github/workflows/playwright.yml` chạy API rồi Web (chạy ẩn) k
 
 Cần 6 secret ở **Settings → Secrets and variables → Actions** (cùng giá trị với `.env`): `USER_A_EMAIL`, `USER_A_PASSWORD`, `USER_B_EMAIL`, `USER_B_PASSWORD`, `LOCKED_USER_EMAIL`, `LOCKED_USER_PASSWORD`.
 
-Xem report của một lượt chạy: trang run → **Artifacts** → tải `allure-report` → giải nén → mở `index.html`.
+**Report mới nhất (bấm xem luôn):** <https://thuhuongneu.github.io/AIAutomation-BK01-TranThiThuHuong/> — cập nhật sau mỗi lượt chạy trên `main`; link cũng hiện ở trang run.
+
+Tải report của một lượt chạy cụ thể: trang run → **Artifacts** → tải `allure-report` → giải nén → mở `index.html`.
 
 > Repo public nên artifact ai đăng nhập GitHub cũng tải được: `scripts/redact-reports.mjs` che email/mật khẩu/JWT trước khi sinh report, CI tắt trace và **không** upload `reports/html`, `reports/test-artifacts`.
 
@@ -96,7 +98,7 @@ memories/          bộ nhớ dự án (xem memories/MEMORY.md)
 | 7 | 4 script Android + E2E | ✅ Android 8/8 đạt (TC 136, 137, 181 là known issue do giao diện đổi) · E2E đạt; mỗi test mới đạt 1 lần; 6 TC đã viết còn chưa ổn định: 144, 146, 167, 170, 173, 188 ([ghi nhận](docs/testcases/_book-api/book/review/execution_notes_mobile_20261225.md)) |
 | 8 | 5 review code | ✅ đã sửa theo [báo cáo](docs/testcases/_book-api/auth/review/automation_code_review_20261229.md): API 73/73 đạt 2 lượt · Web 37/38 rồi 38/38 (`TC_115` chưa ổn định do lỗi trang Book); Android chạy lại 5 case đã sửa: 5/5 đạt 1 lượt |
 | 9 | 6 chạy & xử lý đỏ | ✅ API 73/73 · Web 38/38 đạt 2 lượt liên tiếp; Android 8/8 + E2E đạt ([ghi nhận](docs/testcases/_book-api/auth/review/execution_notes_day9_20261230.md)) |
-| 10–11 | 8 report + CI | 🔄 Report và workflow đã viết, chạy thử tại máy với `CI=true`: API 73/73 · Web 38/38 (`TC_115` đạt ở lần thử lại); chờ nhập secrets, đẩy lên `main` và có lượt CI xanh |
+| 10–11 | 8 report + CI | ✅ CI xanh trên `main`: API 73/73 · Web 38/38 ([lượt chạy](https://github.com/thuhuongneu/AIAutomation-BK01-TranThiThuHuong/actions/runs/52713344776), có artifact `allure-report`) |
 | 12–14 | bảo trì · truy vết · README | ⏳ |
 
 ## AI sinh gì – mình đã kiểm/sửa gì
@@ -111,4 +113,4 @@ memories/          bộ nhớ dự án (xem memories/MEMORY.md)
 | 4 (Ngày 7) | Screen Object + fixture Appium, 14 TC Android, 1 E2E, sửa script qua nhiều lượt chạy | Bật và khởi động lại emulator, chạy thử TC 137 và xem report, giới hạn thời gian chạy, chốt 8 TC, chấp nhận mỗi test đạt 1 lần |
 | 5 (Ngày 8) | Review toàn bộ `src/`, báo cáo V1–V12 và sửa, chạy lại API, Web và 5 case Android | Đọc danh sách, duyệt sửa hết, đồng ý chuyển mật khẩu sang `.env` và xoá `home.spec` |
 | 6 (Ngày 9) | Chạy suite 9 lượt, phân loại lỗi, thêm thử lại khi dựng/dọn dữ liệu, tìm vòng lặp API gây flaky, log bug, sửa lỗi cuộn trên Android | _(điền sau khi đã đọc ghi nhận)_ |
-| 8 (Ngày 10–11) | Workflow GitHub Actions, script che bí mật trong report, chạy thử chuỗi lệnh CI và quét report | _(điền sau khi đã nhập secrets và xem CI)_ |
+| 8 (Ngày 10–11) | Workflow GitHub Actions, script che bí mật trong report, chạy thử chuỗi lệnh CI và quét report | Tự nhập 6 GitHub Secrets; _(phần tải và đọc report từ CI: điền sau)_ |
