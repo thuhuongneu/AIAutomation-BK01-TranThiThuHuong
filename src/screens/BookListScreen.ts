@@ -158,6 +158,9 @@ export class BookListScreen extends AppScreen {
   async sortAndWait(option: SortOption): Promise<void> {
     const before = await this.firstCardKey();
     await this.chooseSort(option);
+    // Chờ danh sách tải lại xong rồi mới cuộn: cuộn ngay lúc đang tải sẽ trôi qua dòng "Showing …".
+    // Hết giờ mà chưa thấy thì dòng nằm dưới màn hình, scrollTo ở dưới xử lý.
+    await this.resultLine.waitForDisplayed({ timeout: RESULTS_TIMEOUT_MS }).catch(() => undefined);
     await this.scrollTo(this.resultLine, 'dòng Showing …');
     await this.driver.waitUntil(
       async () => {

@@ -22,6 +22,23 @@ function writeLedger(line: string): void {
   appendFileSync('reports/logs/accounts.log', `${new Date().toISOString()} ${line}\n`, 'utf8');
 }
 
+/**
+ * Chỉ dùng cho bước dựng dữ liệu (Arrange), không dùng cho request mà TC đang kiểm:
+ * server dùng chung có lúc trả 500, 400 hoặc 401 cho token vừa cấp. Mỗi lần thử lại được ghi vào accounts.log.
+ */
+async function withSetupRetry<T>(label: string, setup: () => Promise<T>, attempts = 3): Promise<T> {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      return await setup();
+    } catch (error) {
+      if (attempt >= attempts) {
+        throw error;
+      }
+      writeLedger(`SETUP_RETRY_${attempt} ${label}: ${(error as Error).message.split('\n')[0]}`);
+    }
+  }
+}
+
 /** Xoá mọi tài khoản mà test đăng ký được (201), bằng token của chính tài khoản đó. */
 async function cleanupAccounts(api: BookApi): Promise<void> {
   const leftovers: string[] = [];
@@ -31,26 +48,31 @@ async function cleanupAccounts(api: BookApi): Promise<void> {
       writeLedger(`DELETED_BY_TEST ${email}`);
       continue;
     }
-    let login = await api.login({ email, password: passwords[0] });
-    for (const password of passwords.slice(1)) {
-      if (login.status() !== 200) {
-        login = await api.login({ email, password });
+    // Thử tối đa 2 lần: server dùng chung có lúc trả 401 cho token vừa cấp.
+    let removed = false;
+    for (let attempt = 1; attempt <= 2 && !removed; attempt += 1) {
+      let login = await api.login({ email, password: passwords[0] });
+      for (const password of passwords.slice(1)) {
+        if (login.status() !== 200) {
+          login = await api.login({ email, password });
+        }
       }
+      if (login.status() !== 200 && optional) {
+        writeLedger(`NOT_CREATED_${login.status()} ${email}`);
+        removed = true;
+        continue;
+      }
+      if (login.status() !== 200) {
+        writeLedger(`LOGIN_${login.status()} ${email}`);
+        continue;
+      }
+      const { accessToken } = (await login.json()) as { accessToken: string };
+      const info = await api.meInfo(accessToken);
+      const response = await api.deleteUser(accessToken, info.id);
+      writeLedger(`DELETE_${response.status()} ${email}`);
+      removed = response.status() === 200;
     }
-    if (login.status() !== 200 && optional) {
-      writeLedger(`NOT_CREATED_${login.status()} ${email}`);
-      continue;
-    }
-    if (login.status() !== 200) {
-      writeLedger(`LOGIN_${login.status()} ${email}`);
-      leftovers.push(email);
-      continue;
-    }
-    const { accessToken } = (await login.json()) as { accessToken: string };
-    const info = await api.meInfo(accessToken);
-    const removed = await api.deleteUser(accessToken, info.id);
-    writeLedger(`DELETE_${removed.status()} ${email}`);
-    if (removed.status() !== 200) {
+    if (!removed) {
       leftovers.push(email);
     }
   }
@@ -79,17 +101,20 @@ export const test = base.extend<Fixtures>({
   },
 
   createAccount: async ({ bookApi }, use) => {
-    await use(async (label, password = TestDataGenerator.password()) => {
-      const name = TestDataGenerator.name(label);
-      const email = TestDataGenerator.email(label);
-      const registered = await bookApi.register({ name, email, password });
-      if (registered.status() !== 201) {
-        throw new Error(`Đăng ký tài khoản tạm thất bại: ${registered.status()} ${await registered.text()}`);
-      }
-      const token = await bookApi.loginToken(email, password);
-      const info = await bookApi.meInfo(token);
-      return { name, email, password, id: info.id, token };
-    });
+    await use((label, password = TestDataGenerator.password()) =>
+      withSetupRetry(label, async () => {
+        // Email mới ở mỗi lần thử; tài khoản nào đã đăng ký được vẫn do teardown dọn.
+        const name = TestDataGenerator.name(label);
+        const email = TestDataGenerator.email(label);
+        const registered = await bookApi.register({ name, email, password });
+        if (registered.status() !== 201) {
+          throw new Error(`Đăng ký tài khoản tạm thất bại: ${registered.status()} ${await registered.text()}`);
+        }
+        const token = await bookApi.loginToken(email, password);
+        const info = await bookApi.meInfo(token);
+        return { name, email, password, id: info.id, token };
+      }),
+    );
   },
 });
 

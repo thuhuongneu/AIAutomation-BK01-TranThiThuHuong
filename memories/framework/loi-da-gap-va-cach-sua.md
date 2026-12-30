@@ -1,6 +1,6 @@
 # Lỗi đã gặp và cách sửa
 
-> Cập nhật: 21-12-2026 · **File sống — ghi thêm mỗi khi gặp lỗi mới** (bắt buộc theo đề, chặng 1 & 6). Mỗi mục: triệu chứng → nguyên nhân → cách sửa. Không ghi mật khẩu/token.
+> Cập nhật: 30-12-2026 · **File sống — ghi thêm mỗi khi gặp lỗi mới** (bắt buộc theo đề, chặng 1 & 6). Mỗi mục: triệu chứng → nguyên nhân → cách sửa. Không ghi mật khẩu/token.
 
 ## Môi trường (Ngày 0)
 
@@ -41,3 +41,12 @@
 | Ứng dụng | 29-12-2026: trang Book gọi lại `GET /api/book` vô hạn (400), `TC_115` lúc đạt lúc đỏ | Truy vấn theo danh mục bị API từ chối | Chưa xử lý; chặn `/api/category-book` thì hết lặp |
 | Script | Test `test.fail` che mất lỗi dọn tài khoản ở teardown | Lỗi teardown bị tính là fail dự kiến | Kiểm `reports/logs/accounts.log` sau mỗi lượt |
 | Quy trình | Sau khi sửa code, người dùng chỉ muốn chạy lại case bị ảnh hưởng, không chạy full Android (15 case mất 25–45 phút) | — | Chạy `-g "TC_…"`; lượt bị cắt ngang để sót sách test, phải dọn theo `DATA_PREFIX` |
+
+## Chặng 6 (30-12-2026) — chạy và xử lý đỏ
+
+| Loại | Hiện tượng | Nguyên nhân | Cách xử lý |
+|---|---|---|---|
+| Ứng dụng | Web mỗi lượt đỏ một case khác nhau (`500`, `400`, `401` cho token vừa cấp, đăng nhập > 10 s) | Nhiều khả năng do vòng lặp `GET /api/book` của `TC_115` dội server (suy luận) | Chặn `**/api/category-book*` trong `TC_115` (`BUG_book_1798613600_TC115`); test mới mở `/book-management` cũng phải chặn |
+| Môi trường | Dựng / dọn tài khoản lỗi ngẫu nhiên | Server dùng chung | `withSetupRetry` (3 lần, chỉ Arrange) và dọn 2 lần trong `base.fixture.ts`; soát `SETUP_RETRY` trong `reports/logs/accounts.log` |
+| Script | Android: sau khi chọn sắp xếp, cuộn 30 lần không thấy `Showing …` (`TC_161`, `162`) | Cuộn lúc danh sách đang tải nên trôi qua dòng đó | Chờ `resultLine` hiện rồi mới `scrollTo` |
+| Môi trường | Emulator mất mạng, `svc wifi enable` không đủ | Wi-Fi ảo không tự nối | `adb shell cmd wifi connect-network AndroidWifi open` |

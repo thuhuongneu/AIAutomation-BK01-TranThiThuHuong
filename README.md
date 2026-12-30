@@ -85,7 +85,8 @@ memories/          bộ nhớ dự án (xem memories/MEMORY.md)
 | 5 | script Web | ✅ 30 TC: 18 đạt · 1 lỗi đã biết · 11 lệch do giao diện/API đổi ([ghi nhận](docs/testcases/_book-api/auth/review/execution_notes_web_20261224.md)) |
 | 7 | 4 script Android + E2E | ✅ Android 8/8 đạt (TC 136, 137, 181 là known issue do giao diện đổi) · E2E đạt; mỗi test mới đạt 1 lần; 6 TC đã viết còn chưa ổn định: 144, 146, 167, 170, 173, 188 ([ghi nhận](docs/testcases/_book-api/book/review/execution_notes_mobile_20261225.md)) |
 | 8 | 5 review code | ✅ đã sửa theo [báo cáo](docs/testcases/_book-api/auth/review/automation_code_review_20261229.md): API 73/73 đạt 2 lượt · Web 37/38 rồi 38/38 (`TC_115` chưa ổn định do lỗi trang Book); Android chạy lại 5 case đã sửa: 5/5 đạt 1 lượt |
-| 9–14 | chạy · report/CI · truy vết · README | ⏳ |
+| 9 | 6 chạy & xử lý đỏ | ✅ API 73/73 · Web 38/38 đạt 2 lượt liên tiếp; Android 8/8 + E2E đạt ([ghi nhận](docs/testcases/_book-api/auth/review/execution_notes_day9_20261230.md)) |
+| 10–14 | report/CI · bảo trì · truy vết · README | ⏳ |
 
 ## AI sinh gì – mình đã kiểm/sửa gì
 
@@ -98,3 +99,4 @@ memories/          bộ nhớ dự án (xem memories/MEMORY.md)
 | 5 | Script Web 30 TC (part 01–03), Page Object Sign in / Sign up / Dashboard / Profile, bug report `TC_131` | Yêu cầu chạy ẩn vì máy không chịu được cửa sổ trình duyệt. _(Phần tự chạy thử và đọc 11 TC lệch: điền sau)_ |
 | 4 (Ngày 7) | Screen Object + fixture Appium, 14 TC Android, 1 E2E, sửa script qua nhiều lượt chạy | Bật và khởi động lại emulator, chạy thử TC 137 và xem report, giới hạn thời gian chạy, chốt 8 TC, chấp nhận mỗi test đạt 1 lần |
 | 5 (Ngày 8) | Review toàn bộ `src/`, báo cáo V1–V12 và sửa, chạy lại API, Web và 5 case Android | Đọc danh sách, duyệt sửa hết, đồng ý chuyển mật khẩu sang `.env` và xoá `home.spec` |
+| 6 (Ngày 9) | Chạy suite 9 lượt, phân loại lỗi, thêm thử lại khi dựng/dọn dữ liệu, tìm vòng lặp API gây flaky, log bug, sửa lỗi cuộn trên Android | _(điền sau khi đã đọc ghi nhận)_ |

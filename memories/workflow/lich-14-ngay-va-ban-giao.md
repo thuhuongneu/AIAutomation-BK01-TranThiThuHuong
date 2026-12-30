@@ -39,7 +39,8 @@ Hết N2: framework chạy 1 lệnh · hết N7: đủ API 25 + Web 15 + Android
 | 5 | ✅ Web 30 TC (24-12-2026): 18 đạt, 1 known bug (TC_131), 11 lệch đánh known issue theo quy ước đã chốt ở API, commit theo part, chưa push |
 | 7 | ✅ Android 8/8 + E2E đạt (mỗi test 1 lần) — commit `chặng 4: script android + e2e`, đã push |
 | 8 | ✅ Chặng 5 (29-12-2026): đã sửa V1–V12, đã commit (`automation_code_review_20261229.md` mục 7). Chưa chạy lại TC 144/146/167/188/E2E; `TC_115` chưa ổn định do lỗi trang Book |
-| 9–14 | ⏳ Chưa làm |
+| 9 | ✅ Chặng 6 (30-12-2026): API 73/73 + Web 38/38 đạt 2 lượt liên tiếp; Android 8/8 + E2E đạt 1 lượt (người dùng chốt Android chỉ cần 1 lượt vì máy đơ); đã chạy `/analyze-flaky-tests` |
+| 10–14 | ⏳ Chưa làm |
 
 ## Việc phải tự người dùng làm (agent không làm thay)
 

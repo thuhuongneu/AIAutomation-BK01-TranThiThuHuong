@@ -68,6 +68,9 @@ test.describe('AUTH · Web · Đăng nhập', () => {
     await describeAuthWeb('BK_AUTH_TC_115', 'Đăng xuất đưa về Sign in, có thông báo và hai ô trống', 'blocker');
     await test.step('Arrange: Đăng nhập TK-W, mở trang Book', async () => {
       await signedIn('tc115', PASSWORD);
+      // Lỗi app: tải danh mục xong thì trang Book gọi lại GET /api/book vô hạn (BUG_book_1798613600_TC115).
+      // TC này không kiểm danh mục, chặn request đó để không dội server dùng chung.
+      await page.route('**/api/category-book*', (route) => route.abort());
       // Chờ trang tải xong: Logout khi trang còn đang tải thì request DELETE /api/logout có thể bị huỷ.
       // Chờ danh sách sách hiện ra, không dùng networkidle vì trang Book có lúc gọi lại API không ngừng.
       await page.goto('/book-management');

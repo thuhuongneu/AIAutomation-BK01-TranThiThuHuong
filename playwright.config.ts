@@ -39,6 +39,9 @@ export default defineConfig({
     {
       name: 'web',
       testDir: './src/tests/web',
+      // Server dùng chung: đã đo đăng nhập + /api/me mất hơn 10 giây.
+      timeout: 90_000,
+      expect: { timeout: 20_000 },
       use: {
         baseURL: env.webBaseUrl,
         browserName: 'chromium',
