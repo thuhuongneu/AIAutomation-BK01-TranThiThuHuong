@@ -1,6 +1,6 @@
 # Allure report
 
-> Cập nhật: 21-12-2026 · Trạng thái: **chưa cài** (Ngày 2 dựng, Ngày 10–11 hoàn thiện). Nguồn quy tắc: [reporting_rules.md](../../.claude/rules/reporting_rules.md)
+> Cập nhật: 30-12-2026 · Trạng thái: đã cài và chạy được. `npm run report` = che bí mật (`report:build`) → `allure open`. Nguồn quy tắc: [reporting_rules.md](../../.claude/rules/reporting_rules.md)
 
 ## Yêu cầu của đề
 

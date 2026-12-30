@@ -36,11 +36,10 @@ cp .env.example .env     # rồi điền tài khoản A, B (KHÔNG commit .env)
 | `npm test` | API (tối đa 3 luồng) rồi Web (5 luồng) |
 | `npm run test:api` · `npm run test:web` | Từng nền tảng |
 | `npm run test:web -- --headed` | Web mở trình duyệt để xem (mặc định chạy ẩn) |
-| `npm run report` | Mở report Allure: nền tảng → chức năng → test xếp theo TC ID (`allurerc.mjs`). Kết quả cộng dồn giữa các lần chạy; muốn report sạch thì xoá `reports/allure-results` trước khi chạy |
+| `npm run report` | Che email/mật khẩu test rồi sinh và mở report Allure (cài cục bộ): nền tảng → chức năng → test xếp theo TC ID (`allurerc.mjs`). Kết quả cộng dồn giữa các lần chạy; muốn report sạch thì xoá `reports/allure-results` trước khi chạy |
 | `npm run test:mobile` | Android — cần Appium server + emulator đang chạy |
 | `npm run smoke` | Chỉ các test `@Smoke` của API |
 | `npm run typecheck` | Kiểm tra TypeScript |
-| `npm run report` | Sinh và mở báo cáo Allure (cài cục bộ, không cần cài gì lên máy) |
 
 Mọi output nằm trong `reports/` (`allure-results/` · `allure-report/` · `html/` · `logs/` · `test-artifacts/`) và **không commit**.
 
@@ -49,6 +48,16 @@ Android chạy bộ đã đạt (8 TC + E2E), cần bật emulator và `appium -
 ```powershell
 node node_modules/@playwright/test/cli.js test --project=mobile -g "TC_136|TC_137|TC_138|TC_161|TC_162|TC_179|TC_181|TC_182|E2E_BK_01"
 ```
+
+## CI — GitHub Actions
+
+Workflow `.github/workflows/playwright.yml` chạy API rồi Web (chạy ẩn) khi `push`, `pull_request` vào `main`, chạy tay (`workflow_dispatch`) và theo lịch 03:00 giờ Việt Nam. Có cache npm; mỗi lúc chỉ một lượt chạy vì server dùng chung. Android chạy local, không chạy trên CI.
+
+Cần 6 secret ở **Settings → Secrets and variables → Actions** (cùng giá trị với `.env`): `USER_A_EMAIL`, `USER_A_PASSWORD`, `USER_B_EMAIL`, `USER_B_PASSWORD`, `LOCKED_USER_EMAIL`, `LOCKED_USER_PASSWORD`.
+
+Xem report của một lượt chạy: trang run → **Artifacts** → tải `allure-report` → giải nén → mở `index.html`.
+
+> Repo public nên artifact ai đăng nhập GitHub cũng tải được: `scripts/redact-reports.mjs` che email/mật khẩu/JWT trước khi sinh report, CI tắt trace và **không** upload `reports/html`, `reports/test-artifacts`.
 
 ## Cấu trúc
 
@@ -63,7 +72,8 @@ src/
 └─ tests/{api,web,mobile}/<module>/   test theo nền tảng
 capabilities.json  capabilities Android (không hard-code trong code)
 test-data/         dữ liệu data-driven JSON (VD auth/register-invalid-email.json)
-scripts/           run-suites.mjs (chạy tuần tự API → Web)
+scripts/           run-suites.mjs (chạy tuần tự API → Web) · redact-reports.mjs (che bí mật trong report)
+.github/workflows/ CI GitHub Actions
 docs/              bộ yêu cầu · test case · báo cáo review (đầu vào được cấp + sản phẩm các chặng)
 memories/          bộ nhớ dự án (xem memories/MEMORY.md)
 ```
@@ -86,7 +96,8 @@ memories/          bộ nhớ dự án (xem memories/MEMORY.md)
 | 7 | 4 script Android + E2E | ✅ Android 8/8 đạt (TC 136, 137, 181 là known issue do giao diện đổi) · E2E đạt; mỗi test mới đạt 1 lần; 6 TC đã viết còn chưa ổn định: 144, 146, 167, 170, 173, 188 ([ghi nhận](docs/testcases/_book-api/book/review/execution_notes_mobile_20261225.md)) |
 | 8 | 5 review code | ✅ đã sửa theo [báo cáo](docs/testcases/_book-api/auth/review/automation_code_review_20261229.md): API 73/73 đạt 2 lượt · Web 37/38 rồi 38/38 (`TC_115` chưa ổn định do lỗi trang Book); Android chạy lại 5 case đã sửa: 5/5 đạt 1 lượt |
 | 9 | 6 chạy & xử lý đỏ | ✅ API 73/73 · Web 38/38 đạt 2 lượt liên tiếp; Android 8/8 + E2E đạt ([ghi nhận](docs/testcases/_book-api/auth/review/execution_notes_day9_20261230.md)) |
-| 10–14 | report/CI · bảo trì · truy vết · README | ⏳ |
+| 10–11 | 8 report + CI | 🔄 Report và workflow đã viết, chạy thử tại máy với `CI=true`: API 73/73 · Web 38/38 (`TC_115` đạt ở lần thử lại); chờ nhập secrets, đẩy lên `main` và có lượt CI xanh |
+| 12–14 | bảo trì · truy vết · README | ⏳ |
 
 ## AI sinh gì – mình đã kiểm/sửa gì
 
@@ -100,3 +111,4 @@ memories/          bộ nhớ dự án (xem memories/MEMORY.md)
 | 4 (Ngày 7) | Screen Object + fixture Appium, 14 TC Android, 1 E2E, sửa script qua nhiều lượt chạy | Bật và khởi động lại emulator, chạy thử TC 137 và xem report, giới hạn thời gian chạy, chốt 8 TC, chấp nhận mỗi test đạt 1 lần |
 | 5 (Ngày 8) | Review toàn bộ `src/`, báo cáo V1–V12 và sửa, chạy lại API, Web và 5 case Android | Đọc danh sách, duyệt sửa hết, đồng ý chuyển mật khẩu sang `.env` và xoá `home.spec` |
 | 6 (Ngày 9) | Chạy suite 9 lượt, phân loại lỗi, thêm thử lại khi dựng/dọn dữ liệu, tìm vòng lặp API gây flaky, log bug, sửa lỗi cuộn trên Android | _(điền sau khi đã đọc ghi nhận)_ |
+| 8 (Ngày 10–11) | Workflow GitHub Actions, script che bí mật trong report, chạy thử chuỗi lệnh CI và quét report | _(điền sau khi đã nhập secrets và xem CI)_ |

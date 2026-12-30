@@ -10,7 +10,8 @@
     "test:web": "playwright test --project=web",
     "test:mobile": "playwright test --project=mobile",
     "smoke": "playwright test --project=api --grep @Smoke",
-    "report": "allure generate reports/allure-results -o reports/allure-report --clean && allure open reports/allure-report"
+    "report:build": "node scripts/redact-reports.mjs && allure generate reports/allure-results -o reports/allure-report --clean",
+    "report": "npm run report:build && allure open reports/allure-report"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",

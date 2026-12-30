@@ -1,6 +1,11 @@
 # CI — GitHub Actions
 
-> Cập nhật: 21-12-2026 · Trạng thái: **chưa viết workflow** (Ngày 10–11). 15 điểm cùng với report.
+> Cập nhật: 30-12-2026 · Trạng thái: `.github/workflows/playwright.yml` đã viết, chạy thử tại máy (`CI=true`) xanh; **chưa chạy trên GitHub**. 15 điểm cùng với report.
+
+## Quyết định đã chốt
+
+- Upload **chỉ** `reports/allure-report` (1 file HTML khi `CI`), sau `scripts/redact-reports.mjs`; trace tắt trên CI. **Vì sao:** repo public, Playwright ghi giá trị `fill()` (mật khẩu) vào tên step, `error-context.md`, HTML report; trace zip không che được.
+- `concurrency` không huỷ lượt đang chạy (để còn dọn dữ liệu); PR từ fork bị bỏ qua vì không có secrets.
 
 ## Yêu cầu của đề
 
@@ -12,7 +17,7 @@
 
 ## Secrets (người dùng tự nhập — agent không nhập thay)
 
-GitHub → Settings → Secrets and variables → Actions. Tên biến khớp `.env.example`: `USER_A_EMAIL`, `USER_A_PASSWORD`, `USER_B_EMAIL`, `USER_B_PASSWORD` (+ `DATA_PREFIX`, `WEB_BASE_URL`, `API_BASE_URL` nếu không để mặc định). **Không** in secret ra log; không commit.
+GitHub → Settings → Secrets and variables → Actions. Tên biến khớp `.env.example`: `USER_A_EMAIL`, `USER_A_PASSWORD`, `USER_B_EMAIL`, `USER_B_PASSWORD`, `LOCKED_USER_EMAIL`, `LOCKED_USER_PASSWORD`. **Không** in secret ra log; không commit.
 
 ## Lưu ý
 

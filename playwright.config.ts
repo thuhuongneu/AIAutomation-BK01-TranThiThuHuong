@@ -50,7 +50,8 @@ export default defineConfig({
         // Chạy ẩn mặc định (máy yếu không chịu được nhiều cửa sổ); cần xem thì thêm --headed.
         headless: true,
         viewport: isCI ? { width: 1920, height: 1080 } : { width: 1600, height: 750 },
-        trace: 'retain-on-failure',
+        // Trace chứa giá trị đã nhập và không che được, nên tắt trên CI (report bị upload).
+        trace: isCI ? 'off' : 'retain-on-failure',
       },
     },
     {

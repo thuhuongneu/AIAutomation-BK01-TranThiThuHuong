@@ -1,0 +1,74 @@
+name: BK01 Automation (API + Web)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # 03:00 giờ Việt Nam mỗi ngày
+    - cron: '0 20 * * *'
+
+permissions:
+  contents: read
+
+# Server Book dùng chung: không cho hai lượt chạy cùng lúc, không huỷ giữa chừng để còn dọn dữ liệu.
+concurrency:
+  group: bk01-shared-server
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: API + Web
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    # PR từ fork không đọc được secrets nên bỏ qua.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    env:
+      USER_A_EMAIL: ${{ secrets.USER_A_EMAIL }}
+      USER_A_PASSWORD: ${{ secrets.USER_A_PASSWORD }}
+      USER_B_EMAIL: ${{ secrets.USER_B_EMAIL }}
+      USER_B_PASSWORD: ${{ secrets.USER_B_PASSWORD }}
+      LOCKED_USER_EMAIL: ${{ secrets.LOCKED_USER_EMAIL }}
+      LOCKED_USER_PASSWORD: ${{ secrets.LOCKED_USER_PASSWORD }}
+      DATA_PREFIX: bk01_huong_ci
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Cài dependency
+        run: npm ci
+
+      - name: Cài Google Chrome cho test Web
+        run: npx playwright install --with-deps chrome
+
+      - name: Kiểm tra TypeScript
+        run: npm run typecheck
+
+      - name: Test API (tối đa 3 luồng)
+        id: api
+        run: npm run test:api
+
+      - name: Test Web (5 luồng, chạy ẩn)
+        if: ${{ !cancelled() && (steps.api.outcome == 'success' || steps.api.outcome == 'failure') }}
+        run: npm run test:web
+
+      - name: Sinh Allure report (đã che bí mật)
+        if: ${{ !cancelled() }}
+        run: npm run report:build
+
+      # Chỉ upload report đã che; không upload reports/html, test-artifacts (còn mật khẩu).
+      - name: Upload Allure report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: allure-report
+          path: reports/allure-report
+          retention-days: 14
+          if-no-files-found: error
