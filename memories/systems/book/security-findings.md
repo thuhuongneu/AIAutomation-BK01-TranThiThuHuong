@@ -1,6 +1,8 @@
 # Book `BK` — phát hiện bảo mật & lỗi chung đã kiểm chứng
 
-> Cập nhật: 21-12-2026 · Nguồn: [requirements/_book-api/README.md mục 4](../../../docs/requirements/_book-api/README.md) và `_discovery/api_map.md` mục 3 (đã kiểm chứng bằng **gọi thật**, không suy từ spec). Chi tiết + bằng chứng ở nguồn.
+> Cập nhật: 31-12-2026 · Nguồn: [requirements/_book-api/README.md mục 4](../../../docs/requirements/_book-api/README.md) và `_discovery/api_map.md` mục 3 (đã kiểm chứng bằng **gọi thật**, không suy từ spec). Chi tiết + bằng chứng ở nguồn.
+
+> **Chạy automation 23 → 31-12-2026:** `F-03` còn (bug `BUG_auth_1798022829_TC080`); `F-16`, `F-17`, `F-19` **không còn tái hiện**. Các mã khác chưa kiểm lại. Bảng dưới giữ mô tả lúc phát hiện.
 
 > Spec ≠ hành vi: Swagger khai `403`/`required` không có nghĩa hệ thống làm vậy — luôn gọi thật kiểm chứng. Lệch → REQ theo spec + `AMB` 🔴 ghi cả hai.
 

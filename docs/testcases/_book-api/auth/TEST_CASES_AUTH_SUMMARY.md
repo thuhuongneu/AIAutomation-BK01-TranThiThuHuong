@@ -704,6 +704,8 @@ Cột Mobile của 29 REQ này nằm ở bảng *REQ chỉ Android* bên dưới
 
 Lý do chọn / loại từng nhóm: [báo cáo API](review/automation_review_api_20261221.md) · [báo cáo Web](review/automation_review_web_20261221.md). TC bị loại là **chưa chọn đợt này**, cột `Automation` giữ nguyên.
 
+**Đã automate (31-12-2026):** 73/73 TC đã chọn có script. Script, kết quả lần chạy cuối và bug của từng TC: [RTM `AUTH` mục 4](../../../traceability/_book-api/auth/traceability_matrix_auth.md).
+
 | Nền tảng | Tổng | Chọn | Loại | TC được chọn (`BK_AUTH_TC_`) | Lý do loại chính |
 |---|---|---|---|---|---|
 | API | 50 | 43 | 7 | 059 → 108 trừ 060 · 070 · 072 · 079 · 087 · 101 · 105 | 7 TC Medium — trùng ý TC đã chọn hoặc ROI thấp |

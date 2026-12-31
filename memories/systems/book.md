@@ -2,7 +2,7 @@
 
 > **Phạm vi BK01:** chỉ **AUTH** (API + Web) và **BOOK** (Android). Module `USER` ([book/user.md](book/user.md)) **ngoài phạm vi** — chỉ để tham khảo. Đề, chỉ tiêu, lịch → [workflow/lich-14-ngay-va-ban-giao.md](../workflow/lich-14-ngay-va-ban-giao.md).
 
-> Cập nhật: 21-12-2026 · Nguồn: [docs/requirements/_book-api/README.md](../../docs/requirements/_book-api/README.md), [docs/testcases/_book-api/README.md](../../docs/testcases/_book-api/README.md), [docs/design-reviews/_book-api/README.md](../../docs/design-reviews/_book-api/README.md) (số liệu đến 20-10-2026)
+> Cập nhật: 31-12-2026 · Nguồn: [docs/requirements/_book-api/README.md](../../docs/requirements/_book-api/README.md), [docs/testcases/_book-api/README.md](../../docs/testcases/_book-api/README.md), [docs/design-reviews/_book-api/README.md](../../docs/design-reviews/_book-api/README.md) (số liệu đến 20-10-2026)
 
 ## Thông tin cố định
 
@@ -23,13 +23,13 @@ Gọi API ✅ (19-09-2026) · **Truy vấn CSDL ❌** (20-09-2026, *"Không cho 
 
 | Module | Trạng thái | REQ | TC | File |
 |---|---|---|---|---|
-| `AUTH` | ✅ 3 mặt | 126 | 193 | [auth.md](book/auth.md) |
-| `USER` | ✅ 3 mặt | 131 | 149 | [user.md](book/user.md) |
-| `BOOK` | ✅ 3 mặt | 158 | 180 | [book.md](book/book.md) |
+| `AUTH` | ✅ 3 mặt | 126 | 210 | [auth.md](book/auth.md) |
+| `USER` | ✅ 3 mặt | 131 | 160 | [user.md](book/user.md) |
+| `BOOK` | ✅ 3 mặt | 158 | 191 | [book.md](book/book.md) |
 | `CAT` `PROMO` `FILE` `ADDR` `SYS` | 🟨 chỉ có catalog endpoint API | — | — | `AMB-BK-04/05/07/09` đã ✅ |
 | `DASH` | 🟨 chỉ có màn Android; prefix cấp 19-09-2026 (chỉ có trên app) | — | — | — |
 
-Tổng **~415 REQ**, **522 TC**, **0 AMB treo**. 19 endpoint chưa sinh REQ (`CAT PROMO FILE ADDR SYS`, dự kiến 100–200 REQ). Thứ tự đề xuất API: `AUTH → USER → BOOK → CAT → PROMO → FILE → ADDR → SYS`.
+Tổng **415 REQ**, **561 TC**, **0 AMB treo**. TC đã automate và kết quả chạy: [RTM](../../docs/traceability/_book-api/traceability_matrix.md). 19 endpoint chưa sinh REQ (`CAT PROMO FILE ADDR SYS`, dự kiến 100–200 REQ). Thứ tự đề xuất API: `AUTH → USER → BOOK → CAT → PROMO → FILE → ADDR → SYS`.
 
 ## Việc còn treo / bẫy
 

@@ -1,6 +1,6 @@
 # Danh mục Bug Report — Book (Anh Tester)
 
-> **Điểm vào tầng bug của namespace `_book-api`.** Danh mục riêng của hệ thống thứ hai trong repo — mã bug, trạng thái, TC liên quan **không** dùng chung sổ với danh mục hệ thống mặc định ở [`docs/bugs/README.md`](../README.md) (Perfex CRM).
+> **Điểm vào tầng bug của namespace `_book-api`.** Danh mục riêng của hệ thống thứ hai trong repo — mã bug, trạng thái, TC liên quan **không** dùng chung sổ với danh mục hệ thống mặc định của kit (Perfex CRM, đã chuyển ra ngoài repo).
 >
 > Mắt xích thứ tư của chuỗi truy vết: [`requirements/_book-api/`](../../requirements/_book-api/README.md) → [`testcases/_book-api/`](../../testcases/_book-api/README.md) → executions → bugs.
 
@@ -47,7 +47,7 @@
 |---|---|
 | Evidence | Cụm bug Android sinh từ **khảo sát requirements** (`/generate-requirements-from-mobile`), chưa có lần chạy `executions/_book-api/`. Bug link thẳng tới ảnh gốc trong `docs/requirements/_book-api/<module>/mobile/evidence/`, **không** nhân bản ảnh. Lần chạy sau có evidence riêng thì retest link sang `executions/` |
 | Môi trường | **Production** — retest không tạo dữ liệu thừa; bản ghi test tạo ra phải dọn ngay sau khi dùng. Agent không nhập mật khẩu — bước đăng nhập do tester làm |
-| Quy tắc chung | Như mục 3 của [`docs/bugs/README.md`](../README.md) — mỗi bug 1 file, không xoá file bug, không đổi hậu tố, retest thêm dòng lên đầu `Lịch sử retest` |
+| Quy tắc chung | Mỗi bug 1 file, không xoá file bug, không đổi hậu tố, retest thêm dòng lên đầu `Lịch sử retest` |
 
 ---
 

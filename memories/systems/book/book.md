@@ -1,8 +1,8 @@
 # Book `BK` — module BOOK (Sách)
 
-> Cập nhật: 21-12-2026 · Nguồn: [REQUIREMENTS_BOOK_SUMMARY.md](../../../docs/requirements/_book-api/book/REQUIREMENTS_BOOK_SUMMARY.md), [TEST_CASES_BOOK_SUMMARY.md](../../../docs/testcases/_book-api/book/TEST_CASES_BOOK_SUMMARY.md) (đến 20-10-2026)
+> Cập nhật: 31-12-2026 · Nguồn: [REQUIREMENTS_BOOK_SUMMARY.md](../../../docs/requirements/_book-api/book/REQUIREMENTS_BOOK_SUMMARY.md), [TEST_CASES_BOOK_SUMMARY.md](../../../docs/testcases/_book-api/book/TEST_CASES_BOOK_SUMMARY.md) (đến 20-10-2026)
 
-- 5 endpoint · **158 REQ** (`REQ-BK-BOOK-01 → 158`, kế tiếp `159`; AMB kế tiếp `41`, RISK `11`) · 13 Story · **40/40 AMB đã chốt** · **180 TC** (`BK_BOOK_TC_001 → 180`).
+- 5 endpoint · **158 REQ** (`REQ-BK-BOOK-01 → 158`, kế tiếp `159`; AMB kế tiếp `41`, RISK `11`) · 13 Story · **40/40 AMB đã chốt** · **191 TC** (`BK_BOOK_TC_001 → 191`).
 - Ba mặt ✅ (lên ✅ 20-10-2026). Android: đọc, lọc, form, validation, khách, lượt xem, Promotion, xoá ✅.
 
 ## Quyết định thiết kế

@@ -1,6 +1,6 @@
 # Ưu tiên & ràng buộc làm việc của người dùng
 
-> Cập nhật: 21-12-2026 · Nguồn: `CLAUDE.md` + yêu cầu trực tiếp. Bổ sung khi người dùng sửa/chốt thêm.
+> Cập nhật: 31-12-2026 · Nguồn: `CLAUDE.md` + yêu cầu trực tiếp. Bổ sung khi người dùng sửa/chốt thêm.
 
 ## Cách người dùng muốn làm bài BK01
 
@@ -25,9 +25,10 @@
 
 ## Browser & test
 
-- Debug UI bằng **Playwright MCP, headed**, desktop `1600×750`; **không** `browser_resize` vượt cửa sổ. Headless chỉ sau khi PASS ở headed hoặc trên CI.
+- Debug UI bằng **Playwright MCP, headed**, desktop `1600×750`; **không** `browser_resize` vượt cửa sổ. Khi **chạy suite** thì Web chạy ẩn mặc định (người dùng chốt 24-12-2026, máy không chịu được nhiều cửa sổ).
 - Không đoán locator — inspect DOM thật. Không `waitForTimeout`/`Thread.sleep`.
-- Test chỉ "xong" khi PASS ổn định 2 lần liên tiếp trên UI + đạt Definition of Done (xem `CLAUDE.md` mục *Cleanup & Delivery*).
+- Sau khi sửa code chỉ chạy lại case bị ảnh hưởng, không chạy full Android; Android đạt 1 lượt là đủ (chốt 30-12-2026).
+- API / Web chỉ "xong" khi PASS ổn định 2 lần liên tiếp + đạt Definition of Done (xem `CLAUDE.md` mục *Cleanup & Delivery*).
 - Report Allure: tên test Tiếng Việt, step Arrange/Act/Assert, ảnh cuối mọi test, output gom vào `reports/`.
 
 ## Tài liệu

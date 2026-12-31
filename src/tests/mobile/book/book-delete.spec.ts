@@ -1,6 +1,6 @@
-import { test, expect } from '../../fixtures/mobile.fixture';
-import { describeBookMobile } from '../../utils/book-mobile.meta';
-import { expectShown } from '../../utils/mobile-assertions';
+import { test, expect } from '../../../fixtures/mobile.fixture';
+import { describeBookMobile } from '../../../utils/book-mobile.meta';
+import { expectShown } from '../../../utils/mobile-assertions';
 
 /* Chỉ bấm Delete thật trên sách mồ côi do chính test tạo (TC_188). */
 test.describe('BOOK · Android · Xoá sách', () => {

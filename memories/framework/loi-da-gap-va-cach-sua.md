@@ -57,3 +57,11 @@
 |---|---|---|---|
 | Script | XPath `following::p[1]` có thể bắt nhầm phần tử ở khối khác khi giao diện đổi | `following::` tìm trên cả trang, không giới hạn trong thẻ | Neo vào `data-testid` của thẻ rồi tìm bên trong. App có `data-testid` ở phần lớn phần tử, ưu tiên khi role/label không đủ |
 | Script | Đọc kết quả test `test.fail` sau khi sửa locator dễ nhầm | "passed" chỉ nghĩa là đỏ như dự kiến | Mở `statusDetails` trong `reports/allure-results` xem có đỏ đúng lý do đã ghi không |
+
+## Chặng 9 (31-12-2026) — truy vết
+
+| Loại | Hiện tượng | Nguyên nhân | Cách xử lý |
+|---|---|---|---|
+| Script | `playwright test --list` ghi thêm kết quả `skipped` không có `testId` vào `reports/allure-results` | Reporter Allure vẫn chạy khi chỉ liệt kê | Thêm `--reporter=list` khi dùng `--list` hoặc khi chạy thử vài test không cần report |
+| Dữ liệu | Còn sót 3 tài khoản test (`tc115` 24-12, `e2e` 25-12, `tc122a` 30-12) | Không có dòng `DELETE` trong `accounts.log`; nhiều khả năng lượt chạy bị cắt ngang trước khi dọn xong | Đã xoá `tc115`, `tc122a` (31-12). **Tài khoản `e2e` chưa xoá được**: mật khẩu sinh ngẫu nhiên không lưu ở đâu, API chỉ cho tự xoá mình (403). Muốn xoá phải nhờ người quản trị hệ thống. Sau khi cắt ngang một lượt, tìm `GET /api/user?search=` theo `DATA_PREFIX` |
+| Script | Lấy số liệu cho RTM bị lẫn lượt cũ | `allure-results` cộng dồn | Đổi tên thư mục cũ trước khi chạy lượt cuối |

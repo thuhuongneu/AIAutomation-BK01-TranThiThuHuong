@@ -1,5 +1,6 @@
 import { test } from '@playwright/test';
-import { describeTest, type Severity } from './allure.meta';
+import * as allure from 'allure-js-commons';
+import { describeTest, repoLink, type Severity } from './allure.meta';
 import { markUiChanged } from './ui-changes';
 
 const NOTES = 'docs/testcases/_book-api/book/review/execution_notes_mobile_20261225.md';
@@ -22,9 +23,9 @@ export function markAppChanged(isRecordedNewBehaviour: boolean): void {
 }
 
 /** TC @KnownBug: chỉ đánh known issue khi đúng triệu chứng lỗi còn tái hiện. */
-export function markKnownBug(isReproduced: boolean, reference: string): void {
-  test.info().annotations.push({ type: 'issue', description: reference });
+export async function markKnownBug(isReproduced: boolean, ambId: string, path: string): Promise<void> {
+  await allure.issue(repoLink(path), ambId);
   if (isReproduced) {
-    test.fail(true, `@KnownBug — ${reference}`);
+    test.fail(true, `@KnownBug — ${ambId} — ${path}`);
   }
 }

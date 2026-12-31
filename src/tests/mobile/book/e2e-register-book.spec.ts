@@ -1,9 +1,9 @@
-import { test, expect } from '../../fixtures/mobile.fixture';
-import { DashboardPage } from '../../pages/DashboardPage';
-import { SignInPage } from '../../pages/SignInPage';
-import { SignInScreen } from '../../screens/SignInScreen';
-import { describeTest } from '../../utils/allure.meta';
-import { expectShown } from '../../utils/mobile-assertions';
+import { test, expect } from '../../../fixtures/mobile.fixture';
+import { DashboardPage } from '../../../pages/DashboardPage';
+import { SignInPage } from '../../../pages/SignInPage';
+import { SignInScreen } from '../../../screens/SignInScreen';
+import { describeTest } from '../../../utils/allure.meta';
+import { expectShown } from '../../../utils/mobile-assertions';
 
 test.describe('E2E · API → Web → Android', () => {
   test('E2E_BK_01 — đăng ký API, đăng nhập Web, tạo sách API, thấy trên app rồi xoá', { tag: ['@E2E', '@Smoke'] }, async ({

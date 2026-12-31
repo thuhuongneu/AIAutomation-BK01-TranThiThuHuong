@@ -2,6 +2,8 @@ import { basename } from 'node:path';
 import { test } from '@playwright/test';
 import * as allure from 'allure-js-commons';
 
+const REPO_BLOB_URL = 'https://github.com/thuhuongneu/AIAutomation-BK01-TranThiThuHuong/blob/main';
+
 export type Severity = 'blocker' | 'critical' | 'normal' | 'minor' | 'trivial';
 
 export interface TestMeta {
@@ -12,8 +14,13 @@ export interface TestMeta {
   /** Mã TC gốc (BK_AUTH_TC_xxx) — gắn qua label `testId` để truy vết RTM. */
   tcId: string;
   tags: string[];
-  /** Link bug cho TC @KnownBug (docs/bugs/_book-api/...). */
+  /** Đường dẫn trong repo tới file bug của TC @KnownBug (docs/bugs/_book-api/...). */
   issue?: string;
+}
+
+/** Report mở ở ngoài repo (GitHub Pages, artifact) nên link phải là URL đầy đủ, đường dẫn trong repo sẽ bị 404. */
+export function repoLink(path: string): string {
+  return `${REPO_BLOB_URL}/${path}`;
 }
 
 /** Nhóm chức năng trong report theo tên file spec; số đầu giữ thứ tự luồng người dùng. */
@@ -41,6 +48,6 @@ export async function describeTest(meta: TestMeta): Promise<void> {
   await allure.label('testId', meta.tcId);
   await allure.tags(...meta.tags);
   if (meta.issue) {
-    await allure.issue(meta.issue, meta.tcId);
+    await allure.issue(repoLink(meta.issue), meta.tcId);
   }
 }

@@ -18,6 +18,7 @@
 | Chi tiết module AUTH / BOOK / USER · lỗi bảo mật F-xx | [systems/book/auth.md](systems/book/auth.md) · [book.md](systems/book/book.md) · [user.md](systems/book/user.md) · [security-findings.md](systems/book/security-findings.md) |
 | Chọn TC để automate, quy tắc `@KnownBug`/`@NeedsVerify`, giữ TC ID | [testcases/nguon-tc-va-quy-tac.md](testcases/nguon-tc-va-quy-tac.md) |
 | Dựng framework, stack, cấu trúc `src/` | [framework/nguon-goc-va-lich-su.md](framework/nguon-goc-va-lich-su.md) |
+| TC nào đã automate, kết quả lần chạy cuối, bug liên quan | [docs/traceability/_book-api/traceability_matrix.md](../docs/traceability/_book-api/traceability_matrix.md) (RTM, không chép sang đây) |
 | Allure / `npm run report` / metadata tiếng Việt | [framework/allure-report.md](framework/allure-report.md) |
 | GitHub Actions, secrets, artifact | [framework/ci-github-actions.md](framework/ci-github-actions.md) |
 | Chạy nhiều trình duyệt (điểm cộng) | [framework/chay-test-da-trinh-duyet.md](framework/chay-test-da-trinh-duyet.md) |
@@ -44,3 +45,5 @@
 | 21-12-2026 | Ngày 1: bỏ hệ thống Perfex CRM (backup ngoài repo), dựng lại theo cấu trúc đề BK01 — `framework/` `systems/` `testcases/` `toolkit/` `user/` `workflow/` `mobile/` |
 | 21-12-2026 | Ngày 2: chọn TC automation (43 API · 30 Web · 15 Android) + dựng khung Playwright TS; sửa banner BK01 cho 5 skill sinh code. Thêm kết quả vào `testcases/nguon-tc-va-quy-tac.md`, `framework/*`, `workflow/*` |
 | 24-12-2026 | Chặng 5 Web xong: ghi bẫy Web vào `framework/loi-da-gap-va-cach-sua.md`, tiến độ vào `workflow/*` |
+| 30-12-2026 | Chặng 6 và 8: thêm lỗi môi trường / flaky vào `framework/loi-da-gap-va-cach-sua.md`, quyết định report và CI vào `framework/ci-github-actions.md` |
+| 31-12-2026 | Chặng 7, 9, 10: rà toàn bộ file, sửa thông tin cũ (số TC, trạng thái framework, việc đã push, lỗi không còn tái hiện), gộp nhật ký Android thành bảng trạng thái, thêm đường dẫn tới RTM |

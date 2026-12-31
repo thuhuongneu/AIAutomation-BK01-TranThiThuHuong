@@ -1,7 +1,7 @@
-import { test, expect } from '../../fixtures/mobile.fixture';
-import { AppScreen } from '../../screens/AppScreen';
-import { describeBookMobile, markAppChanged } from '../../utils/book-mobile.meta';
-import { expectAbsent, expectShown } from '../../utils/mobile-assertions';
+import { test, expect } from '../../../fixtures/mobile.fixture';
+import { AppScreen } from '../../../screens/AppScreen';
+import { describeBookMobile, markAppChanged } from '../../../utils/book-mobile.meta';
+import { expectAbsent, expectShown } from '../../../utils/mobile-assertions';
 
 
 test.describe('BOOK · Android · Danh sách và chi tiết', () => {

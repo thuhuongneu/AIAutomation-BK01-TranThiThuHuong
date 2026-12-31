@@ -12,7 +12,7 @@
 | 5 Review | `/review-automation-code` (REVIEW → FIX) |
 | 6 Chạy & xử lý đỏ | `/run-and-fix-tests` · `/analyze-test-report` · `/create-bug-report` · `/analyze-flaky-tests` |
 | 7 Bảo trì | `/heal-locators` **hoặc** `/update-automation-from-impact` (ghi trước/sau) |
-| 9 Truy vết | `/generate-traceability-matrix` (thêm cột Automation vào RTM Book) |
+| 9 Truy vết | `/generate-traceability-matrix` — RTM Book có sẵn trong kit, chỉ cập nhật cột Automation + kết quả, không dựng lại |
 | Điểm cộng | `/import-test-results-xray` (+2) |
 
 ## Skill nền tảng hay dùng

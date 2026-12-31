@@ -1,6 +1,6 @@
 # Allure report
 
-> Cập nhật: 30-12-2026 · Trạng thái: đã cài và chạy được. `npm run report` = che bí mật (`report:build`) → `allure open`. Nguồn quy tắc: [reporting_rules.md](../../.claude/rules/reporting_rules.md)
+> Cập nhật: 31-12-2026 · Trạng thái: đã cài và chạy được. `npm run report` = che bí mật (`report:build`) → `allure open`. Nguồn quy tắc: [reporting_rules.md](../../.claude/rules/reporting_rules.md)
 
 ## Yêu cầu của đề
 
@@ -11,10 +11,10 @@
 - **Cấm** attachment `stdout`/`stderr` (không `console.log` trong test; dùng logger).
 - Output gom vào `reports/` (`allure-results`, `allure-report`, `html`, `logs`, `screenshots`) — `.gitignore` chặn `reports/`.
 
-## Cấu hình dự kiến
+## Cấu hình
 
 `playwright.config.ts`: reporter `['html',{outputFolder:'reports/html'}]` + `['allure-playwright',{resultsDir:'reports/allure-results'}]`, `outputDir:'reports/test-artifacts'`. Output `allurerc.mjs` → `reports/allure-report`. Script `npm run report` = `allure generate` + `allure open`.
 
 ## Cần nhớ khi viết test
 
-TC `@KnownBug` phải thấy rõ trong report là known issue (không lẫn vào pass rate). Ảnh trong `reports/screenshots/` chụp hệ thống thật nên **không commit**.
+TC `@KnownBug` phải thấy rõ trong report là known issue (không lẫn vào pass rate). Link bug gắn bằng `allure.issue(repoLink(<đường dẫn trong repo>), <mã>)` (`src/utils/allure.meta.ts`): đường dẫn tương đối bị 404 trên GitHub Pages, còn `annotations.push` lúc test đang chạy thì không ra link trong Allure. Ảnh trong `reports/screenshots/` chụp hệ thống thật nên **không commit**.

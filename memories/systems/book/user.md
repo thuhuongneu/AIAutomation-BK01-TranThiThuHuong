@@ -1,8 +1,8 @@
 # Book `BK` — module USER (Người dùng)
 
-> Cập nhật: 21-12-2026 · Nguồn: [REQUIREMENTS_USER_SUMMARY.md](../../../docs/requirements/_book-api/user/REQUIREMENTS_USER_SUMMARY.md), [TEST_CASES_USER_SUMMARY.md](../../../docs/testcases/_book-api/user/TEST_CASES_USER_SUMMARY.md) (đến 20-10-2026)
+> Cập nhật: 31-12-2026 · Nguồn: [REQUIREMENTS_USER_SUMMARY.md](../../../docs/requirements/_book-api/user/REQUIREMENTS_USER_SUMMARY.md), [TEST_CASES_USER_SUMMARY.md](../../../docs/testcases/_book-api/user/TEST_CASES_USER_SUMMARY.md) (đến 20-10-2026)
 
-- 5 endpoint · **131 REQ** (`REQ-BK-USER-01 → 131`, kế tiếp `132`; danh mục ghi AMB kế tiếp `AMB-BK-USER-22` nhưng `USER-22` đã được dùng cho giả định REQ-32→35 — đối chiếu danh mục trước khi cấp mã AMB mới; RISK kế tiếp `10`) · 12 Story · **22/22 AMB đã chốt** · **149 TC** (`BK_USER_TC_001 → 149`).
+- 5 endpoint · **131 REQ** (`REQ-BK-USER-01 → 131`, kế tiếp `132`; danh mục ghi AMB kế tiếp `AMB-BK-USER-22` nhưng `USER-22` đã được dùng cho giả định REQ-32→35 — đối chiếu danh mục trước khi cấp mã AMB mới; RISK kế tiếp `10`) · 12 Story · **22/22 AMB đã chốt** · **160 TC** (`BK_USER_TC_001 → 160`).
 - Ba mặt ✅ (lên ✅ 20-10-2026). Thành phần REQ: API 77 · Web 3 · Android 12 · dùng chung.
 
 ## Quyết định thiết kế (đừng viết TC kỳ vọng ngược lại)

@@ -1,6 +1,6 @@
-import { test, expect } from '../../fixtures/mobile.fixture';
-import { describeBookMobile, markKnownBug } from '../../utils/book-mobile.meta';
-import { expectShown } from '../../utils/mobile-assertions';
+import { test, expect } from '../../../fixtures/mobile.fixture';
+import { describeBookMobile, markKnownBug } from '../../../utils/book-mobile.meta';
+import { expectShown } from '../../../utils/mobile-assertions';
 
 const SUMMARY = 'docs/testcases/_book-api/book/TEST_CASES_BOOK_SUMMARY.md';
 const CARD_COUNT = 10;
@@ -31,7 +31,7 @@ test.describe('BOOK · Android · Sắp xếp, tìm, lọc', () => {
 
     await test.step('Assert: Giá thẻ đầu ≥ 0 ₫', async () => {
       const [first] = await bookList.firstSalePrices(1);
-      markKnownBug(first < 0, `AMB-BK-BOOK-01 — ${SUMMARY}`);
+      await markKnownBug(first < 0, 'AMB-BK-BOOK-01', SUMMARY);
       expect(first, 'Giá bán thẻ đầu').toBeGreaterThanOrEqual(0);
     });
   });
@@ -100,7 +100,7 @@ test.describe('BOOK · Android · Sắp xếp, tìm, lọc', () => {
     await test.step('Assert: 10 giá đầu nằm trong khoảng', async () => {
       const prices = await bookList.firstSalePrices(CARD_COUNT);
       expect(prices.length, 'Phải đọc được giá trên thẻ').toBeGreaterThan(0);
-      markKnownBug(Math.min(...prices) < 10_000, `AMB-BK-BOOK-02 — ${SUMMARY}`);
+      await markKnownBug(Math.min(...prices) < 10_000, 'AMB-BK-BOOK-02', SUMMARY);
       expect(Math.min(...prices), 'Cận dưới').toBeGreaterThanOrEqual(10_000);
       expect(Math.max(...prices), 'Cận trên').toBeLessThanOrEqual(100_000);
     });

@@ -1,6 +1,6 @@
 # Android / Appium — app Book
 
-> Cập nhật: 25-12-2026 · Nguồn: kiểm tra thực tế trên máy (adb) + đề BK01 + [appium_rules.md](../../.claude/rules/appium_rules.md)
+> Cập nhật: 31-12-2026 · Nguồn: kiểm tra thực tế trên máy (adb) + đề BK01 + [appium_rules.md](../../.claude/rules/appium_rules.md)
 
 ## App
 
@@ -41,23 +41,26 @@
 - Cần **thiết bị đang chạy** thì mới dùng được Appium MCP (`adb devices` phải có `emulator-5554`).
 - Máy **chưa có Python** (lệnh `python` trỏ vào Microsoft Store) — script kit cần Python sẽ không chạy.
 
-## Cấu hình sẽ dựng (Ngày 2/7)
+## Cấu hình
 
 `capabilities.json` (không hard-code trong code) · `src/screens/` (Screen Object) · fixture Appium trong Playwright Test · `systemPort` riêng mỗi device khi chạy song song (số luồng = số device).
 
-## Đang dở (dừng 25-12-2026) — Ngày 7 chưa đạt
+## Trạng thái 14 TC + E2E (31-12-2026)
 
-- Đã viết 14 TC + E2E (`src/tests/mobile/`). Lượt cuối 5 PASS (136 known issue, 138, 161, 162, 182) / 10 FAIL; cần thêm ≥ 3 TC và E2E.
-- Làm tiếp: khởi động lại emulator → bật `appium --port 4723` → **chạy riêng từng TC** (`-g TC_137`), không chạy cả bộ (38 phút).
-- 137, 167: đã sửa (đọc tên thẻ bằng `content-desc`), **chưa chạy lại**. 181, E2E: app hiện `0 books`. 146, 173: UiAutomator2 crash. 144, 170, 179, 188: chưa phân tích.
+| TC | Kết quả gần nhất |
+|---|---|
+| 138 · 161 · 162 · 179 · 182 · E2E | Đạt 30-12-2026 (161, 162 đạt ở lượt thứ 3) |
+| 136 · 137 · 181 | Known issue giao diện đổi, 30-12-2026 |
+| 170 · 173 | Đạt 1 lượt 29-12-2026, sau khi sửa ở chặng 5 |
+| 144 · 146 · 167 · 188 | Chưa ổn định, chạy lần cuối 25-12-2026; vẫn trong repo, ngoài bộ 8 TC chốt |
+| 189 | Chưa viết: phải chọn ảnh qua trình chọn file của Android |
+
+Lệnh chạy bộ đã đạt: README mục *Chạy test*.
+
+## Bẫy khi chạy
+
+- **Chạy riêng từng TC** (`-g TC_137`), không chạy cả bộ (38 phút); người dùng chốt Android chỉ cần đạt 1 lượt.
 - Đừng thêm `--reporter=list`: mất Allure results và ảnh lúc fail.
-- 162 không còn thấy giá âm (có thể lỗi đã sửa) — chưa xác nhận riêng.
-- Chạy lại 25-12 tối (khung 20 phút): thêm **179 PASS** → tổng 6 PASS. 137 fail do UiAutomator2 crash lúc cuộn; 181 `0 books`; 167 quá 5 phút (3 biến thể) → bỏ; E2E chưa chạy tới (đã đổi sang đăng nhập app trước khi xem sách).
-- 25-12 19:08: **E2E PASS** (2,7 phút). Android 6/8 PASS (136, 138, 161, 162, 179, 182). TC 137 lại crash UiAutomator2 khi cuộn; còn thiếu 2 TC.
-
-## 28-12-2026 — Ngày 7 đủ chỉ tiêu
-
-- Android **8/8 PASS**: 136, 137, 181 (known issue giao diện đổi), 138, 161, 162, 179, 182; E2E PASS (25-12). Mỗi TC mới đạt 1 lần (user đồng ý).
-- 144, 146, 167, 170, 173, 188 vẫn trong repo, chưa ổn định.
 - "UiAutomator2 crash" thực ra là test hết giờ rồi đóng phiên. `0 books` toàn app = emulator mất mạng → tắt hẳn, cold boot (`adb reboot` không đủ).
 - Giá tiền có khoảng trắng không ngắt trước `₫` → tìm bằng `textContains`.
+- 162 không còn thấy giá âm (có thể lỗi đã sửa), chưa kết luận vì dữ liệu dùng chung thay đổi.

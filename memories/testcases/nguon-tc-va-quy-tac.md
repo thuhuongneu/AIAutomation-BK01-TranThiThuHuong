@@ -1,6 +1,6 @@
 # Nguồn TC và quy tắc xử lý TC
 
-> Cập nhật: 21-12-2026 · Nguồn: `docs/testcases/_book-api/README.md` + đề BK01
+> Cập nhật: 31-12-2026 · Nguồn: `docs/testcases/_book-api/README.md` + đề BK01
 
 ## Bộ TC của gói BK01 (đầu vào, KHÔNG sửa)
 
@@ -37,5 +37,6 @@ Báo cáo: `docs/testcases/_book-api/auth/review/automation_review_{api,web}_202
 
 - `@KnownBug` được chọn: API `062 075 080 090 098 099 102 103 104` · Web `131 154 176` · Android `162 173`.
 - Lệch với cột có sẵn: chỉ Android — 4 TC (`142 184 185 191`) Yes → Partial. **Đã ghi ngược 22-12-2026** cùng mục chọn / loại trong 2 index TC (mốc git trước khi sửa: `b22c0ab`).
+- **Kết quả sau khi viết script:** từng TC, lần chạy cuối, bug nằm ở [RTM](../../docs/traceability/_book-api/traceability_matrix.md) — nguồn duy nhất, không chép số vào đây. TC lệch Expected do API / giao diện đổi: đánh known issue, giữ Expected, không tính vào pass rate (người dùng chốt 23-12-2026).
 - `@NeedsVerify` không hoãn — chạy thử trước theo quy tắc cứng của đề.
-- E2E liên nền tảng (chưa là TC, sẽ dựng ở Ngày 7): đăng ký API (`106`) → đăng nhập Web (`112`) → tạo sách qua API → hiện trên Android (`BK_BOOK_TC_137`).
+- E2E liên nền tảng (`E2E_BK_01`, không phải TC trong bộ được cấp): đăng ký API (`106`) → đăng nhập Web (`112`) → tạo sách qua API → hiện trên Android (`BK_BOOK_TC_137`).

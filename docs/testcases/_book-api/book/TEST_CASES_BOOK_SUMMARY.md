@@ -632,6 +632,8 @@ Phủ một phần: **AVAILABLE → (đã xoá)** TC_188 (trên sách mồ côi 
 
 Lý do chọn / loại: [báo cáo Android](review/automation_review_mobile_20261221.md). Web và API của BOOK không thuộc gói BK01.
 
+**Đã automate (31-12-2026):** 14/15 TC đã chọn có script (còn `BK_BOOK_TC_189`). Script, kết quả lần chạy cuối của từng TC: [RTM `BOOK` mục 4](../../../traceability/_book-api/book/traceability_matrix_book.md).
+
 | Nền tảng | Tổng | Chọn | Loại | TC được chọn (`BK_BOOK_TC_`) | Lý do loại chính |
 |---|---|---|---|---|---|
 | Android | 56 | 15 | 41 | 136 · 137 · 138 · 144 · 146 · 161 · 162 · 167 · 170 · 173 · 179 · 181 · 182 · 188 · 189 | Form tạo / sửa sách đang lỗi trên app (`REQ-BK-BOOK-147` · `155`); `Partial`; TC phụ trợ để đợt sau |
