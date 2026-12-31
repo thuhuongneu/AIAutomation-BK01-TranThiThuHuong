@@ -23,7 +23,7 @@ export class DashboardPage extends BasePage {
     this.dashboardMenuItem = page.getByTestId('nav-item-home');
     this.logoutButton = page.getByRole('button', { name: 'Logout' });
     this.welcomeHeading = page.getByRole('heading', { name: /^Welcome / });
-    this.welcomeDescription = this.welcomeHeading.locator('xpath=following::p[1]');
+    this.welcomeDescription = page.getByTestId('home-welcome-link').locator('..').getByRole('paragraph');
     this.guestCard = page.getByText('Book management sign in');
     this.loadedBookList = page.getByText(/Showing [1-9]/);
     this.createBookHeading = page.getByRole('heading', { name: 'Create a new book' });

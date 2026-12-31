@@ -1,6 +1,6 @@
 # Lỗi đã gặp và cách sửa
 
-> Cập nhật: 30-12-2026 · **File sống — ghi thêm mỗi khi gặp lỗi mới** (bắt buộc theo đề, chặng 1 & 6). Mỗi mục: triệu chứng → nguyên nhân → cách sửa. Không ghi mật khẩu/token.
+> Cập nhật: 31-12-2026 · **File sống — ghi thêm mỗi khi gặp lỗi mới** (bắt buộc theo đề, chặng 1 & 6). Mỗi mục: triệu chứng → nguyên nhân → cách sửa. Không ghi mật khẩu/token.
 
 ## Môi trường (Ngày 0)
 
@@ -50,3 +50,10 @@
 | Môi trường | Dựng / dọn tài khoản lỗi ngẫu nhiên | Server dùng chung | `withSetupRetry` (3 lần, chỉ Arrange) và dọn 2 lần trong `base.fixture.ts`; soát `SETUP_RETRY` trong `reports/logs/accounts.log` |
 | Script | Android: sau khi chọn sắp xếp, cuộn 30 lần không thấy `Showing …` (`TC_161`, `162`) | Cuộn lúc danh sách đang tải nên trôi qua dòng đó | Chờ `resultLine` hiện rồi mới `scrollTo` |
 | Môi trường | Emulator mất mạng, `svc wifi enable` không đủ | Wi-Fi ảo không tự nối | `adb shell cmd wifi connect-network AndroidWifi open` |
+
+## Chặng 7 (31-12-2026) — bảo trì locator
+
+| Loại | Hiện tượng | Nguyên nhân | Cách xử lý |
+|---|---|---|---|
+| Script | XPath `following::p[1]` có thể bắt nhầm phần tử ở khối khác khi giao diện đổi | `following::` tìm trên cả trang, không giới hạn trong thẻ | Neo vào `data-testid` của thẻ rồi tìm bên trong. App có `data-testid` ở phần lớn phần tử, ưu tiên khi role/label không đủ |
+| Script | Đọc kết quả test `test.fail` sau khi sửa locator dễ nhầm | "passed" chỉ nghĩa là đỏ như dự kiến | Mở `statusDetails` trong `reports/allure-results` xem có đỏ đúng lý do đã ghi không |

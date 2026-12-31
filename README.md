@@ -105,7 +105,8 @@ memories/          bộ nhớ dự án (xem memories/MEMORY.md)
 | 8 | 5 review code | ✅ đã sửa theo [báo cáo](docs/testcases/_book-api/auth/review/automation_code_review_20261229.md): API 73/73 đạt 2 lượt · Web 37/38 rồi 38/38 (`TC_115` chưa ổn định do lỗi trang Book); Android chạy lại 5 case đã sửa: 5/5 đạt 1 lượt |
 | 9 | 6 chạy & xử lý đỏ | ✅ API 73/73 · Web 38/38 đạt 2 lượt liên tiếp; Android 8/8 + E2E đạt ([ghi nhận](docs/testcases/_book-api/auth/review/execution_notes_day9_20261230.md)) |
 | 10–11 | 8 report + CI | ✅ CI xanh trên `main`: API 73/73 · Web 38/38 ([lượt chạy](https://github.com/thuhuongneu/AIAutomation-BK01-TranThiThuHuong/actions/runs/52713344776), có artifact `allure-report`) · report Android đính ở mục *Report Android* |
-| 12–14 | bảo trì · truy vết · README | ⏳ |
+| 12 | 7 bảo trì | ✅ `/heal-locators`: rà 46 locator Web, sửa 1 locator dễ gãy, `TC_113` chạy đúng dự kiến 2 lượt ([trước/sau](docs/testcases/_book-api/auth/review/maintenance_locator_20261231.md)) |
+| 13–14 | truy vết · README | ⏳ |
 
 ## AI sinh gì – mình đã kiểm/sửa gì
 
@@ -120,3 +121,4 @@ memories/          bộ nhớ dự án (xem memories/MEMORY.md)
 | 5 (Ngày 8) | Review toàn bộ `src/`, báo cáo V1–V12 và sửa, chạy lại API, Web và 5 case Android | Đọc danh sách, duyệt sửa hết, đồng ý chuyển mật khẩu sang `.env` và xoá `home.spec` |
 | 6 (Ngày 9) | Chạy suite 9 lượt, phân loại lỗi, thêm thử lại khi dựng/dọn dữ liệu, tìm vòng lặp API gây flaky, log bug, sửa lỗi cuộn trên Android | _(điền sau khi đã đọc ghi nhận)_ |
 | 8 (Ngày 10–11) | Workflow GitHub Actions, script che bí mật trong report, chạy thử chuỗi lệnh CI và quét report | Tự nhập 6 GitHub Secrets; _(phần tải và đọc report từ CI: điền sau)_ |
+| 7 (Ngày 12) | Rà 46 locator Web với DOM thật, đề xuất và sửa `welcomeDescription`, chạy lại `TC_113`, ghi trước/sau | Duyệt sửa 1 locator, yêu cầu chạy lại `TC_113` hai lượt |
